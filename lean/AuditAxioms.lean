@@ -1,0 +1,33 @@
+import KoldobskySlicing
+
+#print axioms KoldobskySlicing.Exact2D.k1_even_left
+#print axioms KoldobskySlicing.Exact2D.k1_even_right_identity
+#print axioms KoldobskySlicing.Exact2D.k1_even_right
+#print axioms KoldobskySlicing.Exact2D.k1_even_right_strict
+#print axioms KoldobskySlicing.Exact2D.k1_odd_left
+#print axioms KoldobskySlicing.Exact2D.k1_odd_right
+#print axioms KoldobskySlicing.Exact2D.k1_quadratic_convex_le
+#print axioms KoldobskySlicing.Exact2D.k1_quadratic_convex_lt_of_left
+#print axioms KoldobskySlicing.Exact2D.k1_even_all
+#print axioms KoldobskySlicing.Exact2D.k1_even_strict_unless_eq
+#print axioms KoldobskySlicing.Exact2D.k1_odd_all
+#print axioms KoldobskySlicing.Exact2D.k1_L0_eq_1
+#print axioms KoldobskySlicing.Exact2D.k2_right_endpoint
+#print axioms KoldobskySlicing.Exact2D.kge2_left_endpoint
+#print axioms KoldobskySlicing.Exact2D.kge3_right_endpoint
+#print axioms KoldobskySlicing.Exact2D.finite_mk_endpoints
+#print axioms KoldobskySlicing.Exact2D.divisibility_cases_exact
+
+#print axioms KoldobskySlicing.ObliquePrism.exact_Q1_upper
+#print axioms KoldobskySlicing.ObliquePrism.exact_Q1_small
+#print axioms KoldobskySlicing.ObliquePrism.exact_Q1_lower_K13
+#print axioms KoldobskySlicing.ObliquePrism.prism_nonhoriz_denom_bound
+#print axioms KoldobskySlicing.ObliquePrism.prism_small_k_certs
+#print axioms KoldobskySlicing.ObliquePrism.k2_beats_asym
+#print axioms KoldobskySlicing.ObliquePrism.prism_k2_to_19_rational_table
+
+#print axioms KoldobskySlicing.ProjectionWidth.projection_width_algebraic_core
+#print axioms KoldobskySlicing.ProjectionWidth.integer_half_rounding
+#print axioms KoldobskySlicing.ProjectionWidth.sharpness_witness_dual_norm
+#print axioms KoldobskySlicing.ProjectionWidth.sharpness_witness_equality
+#print axioms KoldobskySlicing.ProjectionWidth.large_width_factor_small_n

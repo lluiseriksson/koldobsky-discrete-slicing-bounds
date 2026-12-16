@@ -1,0 +1,11 @@
+name = "KoldobskySlicing"
+version = "0.1.0"
+defaultTargets = ["KoldobskySlicing", "AuditAxioms"]
+
+[[lean_lib]]
+name = "KoldobskySlicing"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+moreLeanArgs = ["-DwarningAsError=true"]

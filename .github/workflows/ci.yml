@@ -1,0 +1,66 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python test dependencies
+        run: pip install mpmath pytest
+      - name: Run zero-float exact rational verifier
+        run: python3 verify/verify_zero_float.py
+      - name: Run 50-digit mpmath verifier
+        run: python3 verify/hp_check.py
+      - name: Run LaTeX certificate sync and style audit
+        run: python3 verify/check_tex_sync.py
+      - name: Run adversarial pytest suite
+        run: pytest -v -W error tests/test_verification.py
+
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build pure-Init Lean 4.36.0 project with warnings as errors
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean -DwarningAsError=true AuditAxioms.lean > axioms.out
+          cat axioms.out
+      - name: Audit zero sorry, zero admit, zero native_decide, standard axioms only
+        working-directory: lean
+        run: |
+          python3 - <<'EOF'
+          import pathlib, sys
+          lean_files = list(pathlib.Path(".").rglob("*.lean"))
+          for p in lean_files:
+              txt = p.read_text(encoding="utf-8")
+              for tok in ["sorry", "admit", "native_decide", "axiom "]:
+                  # ignore comments containing sorry/native_decide description
+                  for line in txt.splitlines():
+                      code = line.split("--")[0]
+                      if tok in code and not code.strip().startswith("/-") and not code.strip().startswith("*"):
+                          print(f"Forbidden token {tok!r} in {p}: {line}")
+                          sys.exit(1)
+          axioms_txt = pathlib.Path("axioms.out").read_text(encoding="utf-8")
+          for line in axioms_txt.splitlines():
+              if "depends on axioms:" in line:
+                  rhs = line.split("depends on axioms:")[1].strip()
+                  allowed = {"[propext, Quot.sound]", "[propext]", "[Quot.sound]"}
+                  if rhs not in allowed:
+                      print(f"Disallowed axioms: {line}")
+                      sys.exit(1)
+          print("LEAN_AXIOM_AUDIT_PASS")
+          EOF

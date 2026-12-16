@@ -1,0 +1,225 @@
+{
+  "ast_audit": [
+    0,
+    0,
+    0
+  ],
+  "status": "ZERO_FLOAT_ALL_PASS",
+  "theorem1_2d": {
+    "K13_gap_486_minus_484": 2,
+    "d2_exact": "3/2",
+    "k1_j_checked": 50,
+    "kge2_mk_checked": 1148,
+    "parallelogram_extremizers_found": 21,
+    "parallelograms_tested": 752
+  },
+  "theorem2_covering": {
+    "ellipsoid_Q_k_explicit_bounds": [
+      {
+        "k": 2,
+        "tau": "23/100",
+        "ub_ceil": 9
+      },
+      {
+        "k": 3,
+        "tau": "11/50",
+        "ub_ceil": 14
+      },
+      {
+        "k": 5,
+        "tau": "19/100",
+        "ub_ceil": 27
+      },
+      {
+        "k": 10,
+        "tau": "7/50",
+        "ub_ceil": 72
+      },
+      {
+        "k": 20,
+        "tau": "19/200",
+        "ub_ceil": 211
+      },
+      {
+        "k": 50,
+        "tau": "1/20",
+        "ub_ceil": 1001
+      },
+      {
+        "k": 100,
+        "tau": "31/1000",
+        "ub_ceil": 3226
+      }
+    ]
+  },
+  "theorem3_oblique_prism": {
+    "Q1_exact": "4/3",
+    "k20_term1_lhs_hi_1e6": 1570522,
+    "k20_term1_rhs_lo_1e6": 1790335,
+    "k20_term2_lhs_hi_1e6": 1216066,
+    "k20_term2_rhs_lo_1e6": 1386294,
+    "k2_to_19_table": [
+      {
+        "M": 3,
+        "Q_k_lb_den": "11",
+        "Q_k_lb_floor_1e6": 1454545,
+        "Q_k_lb_num": "16",
+        "k": 2,
+        "two_ln_k_lo_milli": 1386
+      },
+      {
+        "M": 5,
+        "Q_k_lb_den": "125",
+        "Q_k_lb_floor_1e6": 1728000,
+        "Q_k_lb_num": "216",
+        "k": 3,
+        "two_ln_k_lo_milli": 2197
+      },
+      {
+        "M": 5,
+        "Q_k_lb_den": "625",
+        "Q_k_lb_floor_1e6": 2073600,
+        "Q_k_lb_num": "1296",
+        "k": 4,
+        "two_ln_k_lo_milli": 2772
+      },
+      {
+        "M": 5,
+        "Q_k_lb_den": "3217",
+        "Q_k_lb_floor_1e6": 2417158,
+        "Q_k_lb_num": "7776",
+        "k": 5,
+        "two_ln_k_lo_milli": 3218
+      },
+      {
+        "M": 5,
+        "Q_k_lb_den": "18677",
+        "Q_k_lb_floor_1e6": 2498045,
+        "Q_k_lb_num": "46656",
+        "k": 6,
+        "two_ln_k_lo_milli": 3583
+      },
+      {
+        "M": 7,
+        "Q_k_lb_den": "823543",
+        "Q_k_lb_floor_1e6": 2546499,
+        "Q_k_lb_num": "2097152",
+        "k": 7,
+        "two_ln_k_lo_milli": 3891
+      },
+      {
+        "M": 7,
+        "Q_k_lb_den": "5764801",
+        "Q_k_lb_floor_1e6": 2910285,
+        "Q_k_lb_num": "16777216",
+        "k": 8,
+        "two_ln_k_lo_milli": 4158
+      },
+      {
+        "M": 7,
+        "Q_k_lb_den": "40353607",
+        "Q_k_lb_floor_1e6": 3326040,
+        "Q_k_lb_num": "134217728",
+        "k": 9,
+        "two_ln_k_lo_milli": 4394
+      },
+      {
+        "M": 7,
+        "Q_k_lb_den": "308789063",
+        "Q_k_lb_floor_1e6": 3477266,
+        "Q_k_lb_num": "1073741824",
+        "k": 10,
+        "two_ln_k_lo_milli": 4605
+      },
+      {
+        "M": 7,
+        "Q_k_lb_den": "2429958897",
+        "Q_k_lb_floor_1e6": 3535012,
+        "Q_k_lb_num": "8589934592",
+        "k": 11,
+        "two_ln_k_lo_milli": 4795
+      },
+      {
+        "M": 9,
+        "Q_k_lb_den": "282429536481",
+        "Q_k_lb_floor_1e6": 3540706,
+        "Q_k_lb_num": "1000000000000",
+        "k": 12,
+        "two_ln_k_lo_milli": 4969
+      },
+      {
+        "M": 9,
+        "Q_k_lb_den": "2541865828329",
+        "Q_k_lb_floor_1e6": 3934117,
+        "Q_k_lb_num": "10000000000000",
+        "k": 13,
+        "two_ln_k_lo_milli": 5129
+      },
+      {
+        "M": 9,
+        "Q_k_lb_den": "22876792454961",
+        "Q_k_lb_floor_1e6": 4371242,
+        "Q_k_lb_num": "100000000000000",
+        "k": 14,
+        "two_ln_k_lo_milli": 5278
+      },
+      {
+        "M": 9,
+        "Q_k_lb_den": "222876792454961",
+        "Q_k_lb_floor_1e6": 4486783,
+        "Q_k_lb_num": "1000000000000000",
+        "k": 15,
+        "two_ln_k_lo_milli": 5416
+      },
+      {
+        "M": 9,
+        "Q_k_lb_den": "2205891132094649",
+        "Q_k_lb_floor_1e6": 4533315,
+        "Q_k_lb_num": "10000000000000000",
+        "k": 16,
+        "two_ln_k_lo_milli": 5545
+      },
+      {
+        "M": 9,
+        "Q_k_lb_den": "21853020188851841",
+        "Q_k_lb_floor_1e6": 4576026,
+        "Q_k_lb_num": "100000000000000000",
+        "k": 17,
+        "two_ln_k_lo_milli": 5666
+      },
+      {
+        "M": 11,
+        "Q_k_lb_den": "5559917313492231481",
+        "Q_k_lb_floor_1e6": 4788440,
+        "Q_k_lb_num": "26623333280885243904",
+        "k": 18,
+        "two_ln_k_lo_milli": 5780
+      },
+      {
+        "M": 11,
+        "Q_k_lb_den": "61159090448414546291",
+        "Q_k_lb_floor_1e6": 5223753,
+        "Q_k_lb_num": "319479999370622926848",
+        "k": 19,
+        "two_ln_k_lo_milli": 5888
+      }
+    ]
+  },
+  "theorem4_projection_width": {
+    "covering_factor_max": "3",
+    "four_over_pi_1e6": 1273239,
+    "four_over_pi_hi_1e6": 1273240,
+    "sharpness_constant": "1/2",
+    "witness_dims_checked": [
+      2,
+      3,
+      4
+    ]
+  },
+  "theorem5_volume_slicing": {
+    "e_lo_1e8": 271828182,
+    "hensley_factor_sq": 48,
+    "omega_n_dims_verified": 15,
+    "pi_lo_1e8": 314159265
+  }
+}

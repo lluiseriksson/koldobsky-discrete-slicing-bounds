@@ -1,0 +1,775 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Exact Planar Constant, Symmetric Flatness Bounds, and Affine-to-Central Separations in Koldobsky's Discrete Slicing Problem},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\Kos}{\mathcal{K}_{\mathrm{os}}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\wdt}{\operatorname{wdt}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\inte}{\operatorname{int}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+
+\allowdisplaybreaks
+
+\title{\textbf{Exact Planar Constant, Symmetric Flatness Bounds, and Affine-to-Central Separations in Koldobsky's Discrete Slicing Problem}}
+\author{Lluis Eriksson\\
+\small Independent Researcher (\texttt{editor@airr.science})}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Kos^n$ denote the family of origin-symmetric convex bodies in $\R^n$, and write $G(S) := |S \cap \Z^n|$ for the lattice point enumerator. Koldobsky's discrete slicing problem (2013) asks for the smallest dimension-dependent constant $d_n$ such that every $K \in \Kos^n$ with $\dim(K \cap \Z^n) = n$ admits a central hyperplane $H \subset \R^n$ satisfying $G(K) \le d_n\, G(K \cap H)\, \vol_n(K)^{1/n}$. Alexander, Henk, and Zvavitch (\emph{Israel J.\ Math.}, 2017) proved $d_2 \le 4$, $d_n = O(n 2^n)$, and $d_n = \Omega(n)$, and Freyer and Henk (\emph{Proc.\ Amer.\ Math.\ Soc.}, 2024) established the first polynomial bound $d_n = O(n^2 \omega(n)/\log n)$, giving $O(n^3 \log^2 n)$ via the Reis-Rothvoss flatness bound. We prove five unconditional theorems advancing this problem across planar, asymptotic, and structural fronts:
+\begin{enumerate}
+  \item \textbf{Exact planar constant (Theorem~\ref{thm:d2}):} $d_2 = 3/2$ is exact, with equality for $K \in \Kos^2$ ($\dim(K \cap \Z^2) = 2$) if and only if $K = U([-1, 1]^2)$ for some $U \in \GL_2(\Z)$.
+  \item \textbf{Symmetric convex-hull covering and symmetric flatness reduction (Theorem~\ref{thm:covering}):} For every $K \in \Kos^n$ and $k$-dimensional affine lattice plane $A = t + L$ with central covering radius $\mu_0 := \mu_{\Lambda_0}(K \cap L) < 1$, we prove $G(K \cap A) \le ((1+\mu_0)/(1-\mu_0))^k G(K \cap L)$, improving the base $(1+\mu)/(1-2\mu)$ of Freyer and Henk and replacing the general flatness constant $\omega(k)$ by the origin-symmetric flatness constant $\omega_{\mathrm{sym}}(k)$. Consequently, $Q_k = O(k\,\omega_{\mathrm{sym}}(k)/\log(k+1))$ and $d_n = O(n^2 \omega_{\mathrm{sym}}(n-1)/\log(n+1))$. Using classical Banaszczyk (1996) alone yields $Q_k = O(k^2)$ and $d_n = O(n^3)$ with zero logarithmic factors; Letwin-Reis-Rothvoss (2026) yields $O(n^3/\sqrt{\log n})$; and for ellipsoids (Banaszczyk 1993) and $B$-convex bodies we obtain $Q_k^{\mathrm{ell}} \le (1+o(1)) k^2/\ln k$ and $d_n^{\mathrm{ell}} \le (1+o(1))\frac{3}{\pi e} n^3/\ln n$.
+  \item \textbf{First super-constant lower bound on $Q_k$ (Theorem~\ref{thm:prism}):} For the affine-to-central slicing constant $Q_k$, we prove $Q_1 = 4/3$ exactly and $Q_k > k/(2\ln k)$ for every integer $k \ge 2$ via explicit oblique lattice prisms $K_{k,2m+1}$.
+  \item \textbf{Sharp Projection-Width Lemma and linear large-width regime (Theorem~\ref{thm:projwidth}):} If $y_0 \in \Z^n \setminus \{0\}$ attains $\wdt(K)$ and $H_0 = y_0^\perp$, then $\wdt_{\Lambda_0}(K \cap H_0) \ge \frac{1}{2}\wdt(K)$, with constant $1/2$ sharp in every dimension $n \ge 2$. Consequently, whenever $\wdt(K) \ge 4(n-1)\omega_{\mathrm{sym}}(n-1)$, the width-attaining hyperplane $H_0$ already achieves the optimal linear order $G(K) \le \frac{15}{\pi}(n!)^{1/n} G(K \cap H_0)\vol_n(K)^{1/n} = O(n)\, G(K \cap H_0)\vol_n(K)^{1/n}$.
+  \item \textbf{Sharp $\Theta(\sqrt{n})$ lattice Busemann-Klartag volume slicing (Theorem~\ref{thm:volume}):} Combining Busemann's theorem, Hensley's inequality, Minkowski's first theorem, and the Klartag-Lehec (2024) resolution of Bourgain's slicing problem, every $K \in \Kos^n$ admits a primitive $y_0 \in \Z^n \setminus \{0\}$ satisfying $\vol_n(K) \le (4\sqrt{3}\,L_K/\omega_n^{1/n})\,\vol_{n-1}(K \cap y_0^\perp)\det(\Z^n \cap y_0^\perp)^{-1}\vol_n(K)^{1/n}$, which is $O(\sqrt{n})$ and matched up to a constant by Euclidean balls via Minkowski-Hlawka.
+\end{enumerate}
+All finite-dimensional algebraic inequalities, rational certificates, and sharpness witnesses are independently verified in zero-float exact rational Python, 50-digit interval/arbitrary-precision checks, and a pure-\texttt{Init} Lean~4.36.0 development.
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+In 1986, Bourgain~\cite{Bourgain1986} posed the celebrated slicing problem (hyperplane conjecture): does there exist an absolute constant $C > 0$ such that every convex body $K \subset \R^n$ of volume one has a hyperplane section of $(n-1)$-dimensional volume at least $1/C$? Following decades of progress and a breakthrough by Guan, Bourgain's continuous slicing problem was resolved affirmatively by Klartag and Lehec in December 2024~\cite{KlartagLehec2024}, proving that the isotropic constant $L_K$ is bounded by a universal constant $C_{\mathrm{KL}}$ independent of dimension.
+
+Motivated by continuous slicing inequalities for general measures~\cite{Koldobsky2014,Koldobsky2015}, Alexander Koldobsky posed in 2013 the following discrete analogue for the lattice point enumerator $G(S) := |S \cap \Z^n|$ (introduced in print by Alexander, Henk, and Zvavitch~\cite{AHZ2017}): what is the smallest constant $d_n$ depending only on $n \ge 2$ such that every origin-symmetric convex body $K \in \Kos^n$ satisfying $\dim(K \cap \Z^n) = n$ admits a central hyperplane $H \subset \R^n$ with
+\begin{equation}
+\label{eq:koldobsky}
+  G(K) \le d_n\, G(K \cap H)\, \vol_n(K)^{1/n} \, ?
+\end{equation}
+The full-dimensional lattice condition $\dim(K \cap \Z^n) = n$ is necessary: if $K \cap \Z^n$ lies in a proper subspace, one can make $\vol_n(K)$ arbitrarily small while fixing $G(K)$ and $G(K \cap H)$. Alexander, Henk, and Zvavitch~\cite{AHZ2017} established the foundational results on~\eqref{eq:koldobsky}:
+\begin{itemize}
+  \item In dimension $n = 2$, $d_2 \le 4$ (\cite[Theorem~3]{AHZ2017}), proved via Minkowski's first theorem and Pick's theorem.
+  \item In general dimension $n \ge 2$, $d_n = O(n 2^n)$ (via a discrete Brunn inequality $G(K \cap A) \le 9^{n-1} G(K \cap (A-A))$, \cite[Theorem~7]{AHZ2017}) and $d_n = \Omega(n)$, attained by the cross-polytope $B_1^n = \conv\{\pm e_1, \dots, \pm e_n\}$.
+  \item For unconditional convex bodies, $d_n = \Theta(n)$ (\cite[Theorem~6]{AHZ2017}), showing that $O(n)$ is the conjectured optimal order of $d_n$.
+\end{itemize}
+In a major breakthrough, Freyer and Henk~\cite{FreyerHenk2024} proved the first polynomial upper bound on $d_n$. Letting $\omega(k)$ denote the classical flatness constant for general (not necessarily symmetric) convex bodies in $\R^k$, they showed (\cite[Proposition~3.1(ii) and Corollary~1.2]{FreyerHenk2024}) that for every $K \in \Kos^n$ and every $k$-dimensional affine plane $A \subset \R^n$ ($1 \le k \le n-1$), there exists a central $k$-plane $L' \subset \R^n$ with
+\begin{equation}
+\label{eq:fh_q}
+  G(K \cap A) \le O\!\left(\frac{k\,\omega(k)}{\log(k+1)}\right) G(K \cap L'),
+\end{equation}
+and consequently
+\begin{equation}
+\label{eq:fh_d}
+  d_n \le O\!\left(\frac{n^2\,\omega(n)}{\log n}\right).
+\end{equation}
+Combining~\eqref{eq:fh_d} with the Reis-Rothvoss flatness bound $\omega(n) = O(n \log^3 n)$~\cite{ReisRothvoss2023} yielded $d_n = O(n^3 \log^2 n)$. More recently, Letwin, Reis, and Rothvoss~\cite{LetwinReisRothvoss2026} improved the general flatness constant to $\omega(n) = O(n\sqrt{\log n})$ (see also Bizeul~\cite{Bizeul2025}).
+
+\subsection{Statement of Main Results}
+
+We establish five unconditional results that determine the exact planar constant, tighten the affine-to-central reduction to the origin-symmetric flatness constant $\omega_{\mathrm{sym}}$, prove the first super-constant lower bound on the affine-to-central slicing constant, identify the exact large-width linear regime, and establish the sharp $\Theta(\sqrt{n})$ constant for the continuous lattice-normalized volume slicing problem.
+
+\begin{theorem}[Exact planar discrete slicing constant]
+\label{thm:d2}
+Let $K \in \Kos^2$ satisfy $\dim(K \cap \Z^2) = 2$. Then
+\begin{equation}
+\label{eq:d2}
+  G(K) \le \frac{3}{2}\, \max_{\xi \in S^1} G(K \cap \xi^\perp)\, \vol_2(K)^{1/2},
+\end{equation}
+with equality if and only if $K = U([-1, 1]^2)$ for some unimodular matrix $U \in \GL_2(\Z)$. In particular, $d_2 = 3/2$.
+\end{theorem}
+
+Theorem~\ref{thm:d2} sharpens \cite[Theorem~3]{AHZ2017} ($d_2 \le 4$) to the exact optimum and classifies all extremizers. Our proof combines Minkowski's first theorem, Mahler's exact two-dimensional volume product inequality $\vol_2(P)\vol_2(P^\star) \ge 8$~\cite{Mahler1939}, Pick's theorem, concave horizontal chord-length integration along a width-minimizing direction, and an arithmetic divisibility lemma for lattice rows beyond the maximal central ray length. Interestingly, the near-extremizer $K_{1,3} = \conv\{\pm(0,1), \pm(3,1)\}$ has $G = 11$, $M = 3$, $A = 6$, yielding $R(K_{1,3}) = 11/(3\sqrt{6}) \approx 1.496910$, which falls short of equality in $4 G^2 \le 9 M^2 A$ by $486 - 484 = 2$ (Figure~\ref{fig:overview}(a)).
+
+Next, for $1 \le k \le n-1$, define the affine-to-central slicing constant
+\begin{equation}
+\label{eq:def_Qk}
+  Q_k := \sup_{n > k}\; \sup_{\substack{K \in \Kos^n \\ A \subset \R^n,\; \dim A = k}} \frac{G(K \cap A)}{\max\{G(K \cap L') : L' \subset \R^n \text{ central},\; \dim L' = k\}},
+\end{equation}
+where the supremum runs over all $K \in \Kos^n$ and $k$-dimensional affine planes $A$ with $G(K \cap A) \ge 1$. Write $\omega_{\mathrm{sym}}(k) := \sup\{\wdt_\Lambda(M)\mu_\Lambda(M) : M \in \Kos^k,\; \Lambda \subset \R^k \text{ full-rank lattice}\}$ for the origin-symmetric flatness constant.
+
+\begin{theorem}[Symmetric convex-hull covering and affine-to-central slicing]
+\label{thm:covering}
+Let $n \ge 2$, $1 \le k \le n-1$, and $K \in \Kos^n$.
+\begin{enumerate}
+  \item[\emph{(a)}] Let $A = t + L$ be a $k$-dimensional affine lattice plane with $L = A - A$, $\Lambda_0 := \Z^n \cap L$, and central covering radius $\mu_0 := \mu_{\Lambda_0}(K \cap L)$. If $\mu_0 < 1$, then
+  \begin{equation}
+  \label{eq:sym_cover}
+    G(K \cap A) \le \left(\frac{1 + \mu_0}{1 - \mu_0}\right)^k G(K \cap L).
+  \end{equation}
+  \item[\emph{(b)}] For every $k$-dimensional affine plane $A \subset \R^n$, there exists a central $k$-plane $L' \subset \R^n$ such that
+  \begin{equation}
+  \label{eq:sym_Q_inf}
+    G(K \cap A) \le \inf_{\tau \in (0, 1/2)} \max\!\left\{\left(\frac{1 + \tau}{1 - \tau}\right)^k,\; \left\lfloor \frac{\omega_{\mathrm{sym}}(K \cap L)}{\tau} \right\rfloor + 1\right\} G(K \cap L'),
+  \end{equation}
+  where $\omega_{\mathrm{sym}}(M) := \sup_\Lambda \wdt_\Lambda(M)\mu_\Lambda(M)$ over full-rank lattices $\Lambda \subset \spann M$ (and $L = A - A$). In particular, for all $k \ge 2$,
+  \begin{equation}
+  \label{eq:sym_Q_asym}
+    Q_k \le \frac{2k\,\omega_{\mathrm{sym}}(k)}{\ln(2k\,\omega_{\mathrm{sym}}(k)) - \ln\ln(2k\,\omega_{\mathrm{sym}}(k))} + \omega_{\mathrm{sym}}(k) + 1 = O\!\left(\frac{k\,\omega_{\mathrm{sym}}(k)}{\log(k+1)}\right),
+  \end{equation}
+  and for all $n \ge 2$,
+  \begin{equation}
+  \label{eq:sym_d}
+    d_n \le \frac{6}{\pi}(n!)^{1/n}\, Q_{n-1} = O\!\left(\frac{n^2\,\omega_{\mathrm{sym}}(n-1)}{\log(n+1)}\right).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Consequences for general, ellipsoidal, and $B$-convex bodies]
+\label{cor:classes}
+\leavevmode
+\begin{enumerate}
+  \item[\emph{(i)}] \textbf{Classical elimination of logarithmic factors:} By Banaszczyk's classical symmetric flatness theorem~\cite{Banaszczyk1996}, $\omega_{\mathrm{sym}}(k) = O(k\log(k+1))$, so Theorem~\ref{thm:covering} yields $Q_k = O(k^2)$ and $d_n = O(n^3)$ without invoking subspace flatness. Pairing instead with the bound $\omega_{\mathrm{sym}}(k) \le \omega(k) = O(k\sqrt{\log k})$ of Letwin, Reis, and Rothvoss~\cite{LetwinReisRothvoss2026} yields $Q_k = O(k^2/\sqrt{\log k})$ and $d_n = O(n^3/\sqrt{\log n})$.
+  \item[\emph{(ii)}] \textbf{Ellipsoids:} Using Banaszczyk's exact Euclidean transference theorem $\omega_{\mathrm{ell}}(k) \le k$~\cite[Theorem~2.2]{Banaszczyk1993} and the fact that every central section of an ellipsoid is an ellipsoid, the restricted constants $Q_k^{\mathrm{ell}}$ and $d_n^{\mathrm{ell}}$ satisfy
+  \begin{equation}
+  \label{eq:ell_bounds}
+    Q_k^{\mathrm{ell}} \le \big(1 + o(1)\big)\frac{k^2}{\ln k}, \qquad d_n^{\mathrm{ell}} \le \big(1 + o(1)\big)\frac{3}{\pi e}\,\frac{n^3}{\ln n}.
+  \end{equation}
+  \item[\emph{(iii)}] \textbf{$B$-convex bodies:} If $K \in \Kos^n$ has Banach-space $K$-convexity constant $K(X_K) \le C_0$, then every central section $K \cap L$ satisfies $K(X_{K \cap L}) \le K(X_K) \le C_0$, so Banaszczyk~\cite{Banaszczyk1996} gives $\omega_{\mathrm{sym}}(K \cap L) \le C_1 C_0 k$, yielding $Q_k = O_{C_0}(k^2/\log(k+1))$ and $d_n = O_{C_0}(n^3/\log(n+1))$.
+\end{enumerate}
+\end{corollary}
+
+Previously, for parallel slices $A$ and $A - A$, the ratio $G(K \cap A)/G(K \cap (A-A))$ could be as large as $2^k$ (for instance on $K_{k,1}$), whereas no super-constant lower bound on $Q_k$ (minimized over \emph{all} central $k$-planes $L'$) was known. Our third theorem establishes that $Q_k$ grows at least nearly linearly in $k$.
+
+\begin{theorem}[Super-constant lower bound on $Q_k$ and exact $Q_1$]
+\label{thm:prism}
+We have $Q_1 = 4/3$. Moreover, for every integer $k \ge 1$ and every odd integer $M = 2m + 1 \ge 1$, the origin-symmetric lattice polytope
+\[
+  K_{k,M} := \conv\!\Big(\pm\big([0, M]^k \times \{1\}\big)\Big) \subset \R^{k+1}
+\]
+satisfies $G(K_{k,M} \cap \{x_{k+1} = 1\}) = (M+1)^k$, $G(K_{k,M} \cap \{x_{k+1} = 0\}) = M^k$, and $G(K_{k,M} \cap H) \le 2(M+1)^{k-1} + M^{k-1}$ for every non-horizontal central hyperplane $H \subset \R^{k+1}$. Consequently,
+\begin{equation}
+\label{eq:Qk_lower_exact}
+  Q_k \ge \max_{m \ge 0}\; \min\!\left\{\left(\frac{2m+2}{2m+1}\right)^k,\; \frac{(2m+2)^k}{2(2m+2)^{k-1} + (2m+1)^{k-1}}\right\},
+\end{equation}
+and for every integer $k \ge 2$,
+\begin{equation}
+\label{eq:Qk_lower_closed}
+  Q_k > \frac{k}{2\ln k}.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:prism} proves a fundamental barrier for the two-step strategy of~\cite{FreyerHenk2024}: any proof that first bounds $G(K)$ by an affine slice $G(K \cap A)$ via $\wdt(K) = O(n)\vol_n(K)^{1/n}$ and then passes black-box from $G(K \cap A)$ to a central slice $G(K \cap H)$ via $Q_{n-1}$ can never beat $\Omega(n^2/\log n)$.
+
+Our fourth theorem bypasses this black-box barrier in the large-width regime by proving a sharp geometric comparison between the lattice width of $K$ and the lattice width of its central section orthogonal to a width-minimizing dual vector.
+
+\begin{theorem}[Projection-Width Lemma and linear large-width slicing]
+\label{thm:projwidth}
+Let $n \ge 2$ and $K \in \Kos^n$.
+\begin{enumerate}
+  \item[\emph{(a)}] Suppose $y_0 \in \Z^n \setminus \{0\}$ attains $\wdt(K) = 2\lambda_1(K^\star, \Z^n)$, and set $H_0 := y_0^\perp$ and $\Lambda_0 := \Z^n \cap H_0$. Then
+  \begin{equation}
+  \label{eq:proj_width}
+    \wdt_{\Lambda_0}(K \cap H_0) \ge \frac{1}{2}\,\wdt(K).
+  \end{equation}
+  The factor $1/2$ is sharp in every dimension $n \ge 2$: the full-lattice-rank polytope
+  \[
+    K^{(n)} := \big\{x \in \R^n : |x_n| \le 1,\; |2x_1 + x_n| \le 1,\; |x_i| \le 1 \text{ for } 2 \le i \le n-1\big\}
+  \]
+  satisfies $\dim(K^{(n)} \cap \Z^n) = n$, $\wdt(K^{(n)}) = 2$ attained at $y_0 = e_n$, and $\wdt_{\Lambda_0}(K^{(n)} \cap e_n^\perp) = 1$.
+  \item[\emph{(b)}] If $K \in \Kos^n$ satisfies $\wdt(K) \ge 4(n-1)\,\omega_{\mathrm{sym}}(n-1)$, then the width-attaining central hyperplane $H_0 = y_0^\perp$ satisfies
+  \begin{equation}
+  \label{eq:large_width}
+    G(K) \le 3\big(\lfloor \wdt(K) \rfloor + 1\big)\, G(K \cap H_0) < \frac{15}{\pi}(n!)^{1/n}\, G(K \cap H_0)\, \vol_n(K)^{1/n}.
+  \end{equation}
+  As $n \to \infty$, the leading coefficient in~\eqref{eq:large_width} sharpens to $\frac{4}{\pi} n \approx 1.273240\, n$. In particular, for every fixed $K \in \Kos^n$, Koldobsky's inequality~\eqref{eq:koldobsky} holds with optimal linear order $O(n)$ for all dilates $tK$ with $t \ge 4(n-1)\omega_{\mathrm{sym}}(n-1)/\wdt(K)$.
+\end{enumerate}
+\end{theorem}
+
+Finally, we determine the exact order of magnitude of the continuous lattice-normalized volume slicing problem (obtained from~\eqref{eq:koldobsky} by replacing $G(K)$ with $\vol_n(K)/\det(\Lambda)$ and $G(K \cap H)$ with $\vol_{n-1}(K \cap H)/\det(\Lambda \cap H)$).
+
+\begin{theorem}[Sharp $\Theta(\sqrt{n})$ lattice Busemann-Klartag volume slicing]
+\label{thm:volume}
+Let $n \ge 2$, let $K \in \Kos^n$, and let $\Lambda \subset \R^n$ be a full-rank lattice. Write $\omega_n := \vol_n(B_2^n) = \pi^{n/2}/\Gamma(n/2 + 1)$ and let $L_K$ denote the isotropic constant of $K$. Then there exists a primitive vector $y_0 \in \Lambda^\star \setminus \{0\}$ such that
+\begin{equation}
+\label{eq:vol_slicing_ub}
+\begin{aligned}
+  \frac{\vol_n(K)}{\det(\Lambda)}
+  &\le \frac{4\sqrt{3}\,L_K}{\omega_n^{1/n}}\, \frac{\vol_{n-1}(K \cap y_0^\perp)}{\det(\Lambda \cap y_0^\perp)}\, \left(\frac{\vol_n(K)}{\det(\Lambda)}\right)^{1/n} \\
+  &\le 4\sqrt{\frac{3n}{2\pi}}\, L_K\, \frac{\vol_{n-1}(K \cap y_0^\perp)}{\det(\Lambda \cap y_0^\perp)}\, \left(\frac{\vol_n(K)}{\det(\Lambda)}\right)^{1/n}.
+\end{aligned}
+\end{equation}
+By the Klartag-Lehec bound $L_K \le C_{\mathrm{KL}}$~\cite{KlartagLehec2024}, the prefactor in~\eqref{eq:vol_slicing_ub} is $O(\sqrt{n})$. Moreover, the order $\sqrt{n}$ is sharp: for every $n \ge 2$, there exists an ellipsoid $E \in \Kos^n$ (equivalently, $B_2^n$ with a unimodular lattice $\Lambda$) such that for every primitive $y_0 \in \Z^n \setminus \{0\}$,
+\begin{equation}
+\label{eq:vol_slicing_lb}
+\begin{aligned}
+  \vol_n(E)
+  &\ge \frac{\omega_n^{1 - 2/n}}{\omega_{n-1}}\,(2\zeta(n))^{1/n}\, \frac{\vol_{n-1}(E \cap y_0^\perp)}{\det(\Z^n \cap y_0^\perp)}\, \vol_n(E)^{1/n} \\
+  &= \big(1 + o(1)\big)\frac{\sqrt{n}}{e\sqrt{2\pi}}\, \frac{\vol_{n-1}(E \cap y_0^\perp)}{\det(\Z^n \cap y_0^\perp)}\, \vol_n(E)^{1/n}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:volume} reveals a sharp structural contrast: the continuous lattice-normalized slicing constant is $\Theta(\sqrt{n})$, whereas Koldobsky's discrete constant satisfies $d_n = \Omega(n)$ (via $B_1^n$). Thus, the $\Omega(n)$ growth in Koldobsky's problem is purely a discrete small-width lattice-counting effect rather than a continuous volume-projection effect.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_overview.pdf}
+  \caption{(a) Planar extremizer $[-1,1]^2$ ($G=9, M=3, A=4, R=3/2$) compared with the near-extremizer $K_{1,3} = \conv\{\pm(0,1),\pm(3,1)\}$ ($G=11, M=3, A=6, R=11/(3\sqrt{6}) \approx 1.496910$). (b) Affine-to-central slicing constant $Q_k$: exact oblique prism lower bounds $K_{k,2m+1}$ and closed-form lower bound $k/(2\ln k)$ (Theorem~\ref{thm:prism}) versus the balanced symmetric covering upper bound for ellipsoids (Theorem~\ref{thm:covering}).}
+  \label{fig:overview}
+\end{figure}
+
+\section{Preliminaries and Notation}
+\label{sec:prelim}
+
+A convex body $K \subset \R^n$ is a compact convex set with nonempty interior; we write $K \in \Kos^n$ if $K = -K$. Its polar body is $K^\star := \{y \in \R^n : \langle x, y \rangle \le 1 \text{ for all } x \in K\}$, its support function is $h_K(y) := \max_{x \in K} \langle y, x \rangle = \|y\|_{K^\star}$, and its radial function is $\rho_K(\theta) := \max\{t \ge 0 : t\theta \in K\}$ for $\theta \in S^{n-1}$.
+
+For a full-rank lattice $\Lambda \subset \R^d$ ($d$-dimensional discrete subgroup of a $d$-dimensional linear subspace $L$), let $\det(\Lambda) := \vol_d(L/\Lambda)$ denote its determinant and $\Lambda^\star := \{y \in L : \langle x, y \rangle \in \Z \text{ for all } x \in \Lambda\}$ its dual lattice. For a convex body $M \subset L$, we follow~\cite{FreyerHenk2024} and define:
+\begin{itemize}
+  \item the \emph{covering radius} $\mu_\Lambda(M) := \inf\{\mu > 0 : \Lambda + \mu M = L\}$;
+  \item the \emph{lattice width} $\wdt_\Lambda(M) := \min_{y \in \Lambda^\star \setminus \{0\}} \big(\max_{x \in M} \langle y, x \rangle - \min_{x \in M} \langle y, x \rangle\big)$; for $M \in \Kos^d$, $\wdt_\Lambda(M) = 2\lambda_1(M^\star, \Lambda^\star)$, where $\lambda_1(M^\star, \Lambda^\star) := \min_{y \in \Lambda^\star \setminus \{0\}} \|y\|_{M^\star}$ is the first successive minimum.
+\end{itemize}
+When $\Lambda = \Z^n$, we omit the subscript and write $\mu(K)$, $\wdt(K)$, and $G(K) = |K \cap \Z^n|$. For an affine $k$-plane $A = x_0 + L$ containing a $k$-dimensional affine lattice $\Lambda = \Z^n \cap A = x_0 + \Lambda_0$ ($\Lambda_0 = \Z^n \cap L$), both $\mu_\Lambda$ and $\wdt_\Lambda$ are translation invariant. Note that if $y_0 \in \Z^n \setminus \{0\}$ is primitive and $H_0 = y_0^\perp$, then $\Lambda_0 = \Z^n \cap H_0$ has $\det(\Lambda_0) = \|y_0\|_2$ and dual lattice $\Lambda_0^\star = \pi_{H_0}(\Z^n)$, where $\pi_{H_0}$ denotes orthogonal projection onto $H_0$ (see~\cite{GruberLekkerkerker1987}).
+
+We use the standard width-to-volume estimate for $K \in \Kos^n$: by Minkowski's first theorem, $\lambda_1(K^\star, \Z^n)^n \vol_n(K^\star) \le 2^n$, while Kuperberg's reverse Blaschke-Santalo inequality~\cite[Theorem~1.5]{Kuperberg2008} gives $\vol_n(K)\vol_n(K^\star) > \pi^n / n!$. Combining the two yields
+\begin{equation}
+\label{eq:wdt_vol_general}
+  \wdt(K) = 2\lambda_1(K^\star, \Z^n) < \frac{4}{\pi}(n!)^{1/n}\, \vol_n(K)^{1/n}.
+\end{equation}
+For an ellipsoid $E = T B_2^n$ ($\det T > 0$), $\vol_n(E)\vol_n(E^\star) = \omega_n^2$ holds with equality, giving
+\begin{equation}
+\label{eq:wdt_vol_ell}
+  \wdt(E) = 2\lambda_1(E^\star, \Z^n) \le \frac{4}{\omega_n^{2/n}}\, \vol_n(E)^{1/n}.
+\end{equation}
+Whenever $\dim(K \cap \Z^n) = n$, every $y \in \Z^n \setminus \{0\}$ satisfies $\langle y, x \rangle \ne 0$ for some $x \in K \cap \Z^n$, so $h_K(y) \ge 1$ and hence $\wdt(K) \ge 2$. Therefore $\lfloor \wdt(K) \rfloor + 1 \le \frac{3}{2}\wdt(K)$, and when $\wdt(K) \ge 4$ we have $\lfloor \wdt(K) \rfloor + 1 \le \frac{5}{4}\wdt(K)$.
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:d2}}{Theorem 1.1}: Exact Planar Constant \texorpdfstring{$d_2 = 3/2$}{d2 = 3/2}}
+\label{sec:d2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:d2}]
+Let $K \in \Kos^2$ satisfy $\dim(K \cap \Z^2) = 2$, and set $P := \conv(K \cap \Z^2)$. Then $P \subseteq K$ is an origin-symmetric integral convex polygon with $\dim(P) = 2$, $G(K) = G(P)$, $M := \max_{\xi \in S^1} G(K \cap \xi^\perp) = \max_{\xi \in S^1} G(P \cap \xi^\perp)$, and $A := \vol_2(P) \le \vol_2(K)$, with $\vol_2(P) = \vol_2(K)$ if and only if $K = P$ (since $P$ and $K$ are compact convex bodies with nonempty interior). By origin-symmetry and $\dim(P) = 2$, $M = 2m + 1$ for an integer $m \ge 1$. It suffices to prove that
+\begin{equation}
+\label{eq:d2_sq}
+  4\, G(P)^2 \le 9\, (2m + 1)^2\, A,
+\end{equation}
+with equality if and only if $P = U([-1, 1]^2)$ for some $U \in \GL_2(\Z)$.
+
+\medskip
+\noindent\textbf{Step 1: Area bounds and lattice-width normalization.}
+If $v \in \Z^2 \setminus \{0\}$ belonged to $\frac{1}{m+1} P$, then $(m+1)v \in P$ and by symmetry and convexity $\{-(m+1)v, \dots, (m+1)v\} \subseteq P \cap \R v$, giving $G(P \cap \R v) \ge 2m + 3 > M$, a contradiction. Thus $\frac{1}{m+1} P$ contains no nonzero lattice point. By Minkowski's first theorem (compact form), $\vol_2(\frac{1}{m+1} P) < 4$, so $A < 4(m+1)^2$. Since $P$ is origin-symmetric and integral, the number of boundary lattice points $B$ is even ($B \ge 4$) and the number of interior lattice points $I$ is odd ($I \ge 1$); by Pick's theorem, $A = I + B/2 - 1 \in \Z_{\ge 2}$, and hence
+\begin{equation}
+\label{eq:A_upper}
+  2 \le A \le 4(m+1)^2 - 1.
+\end{equation}
+
+Let $y_0 \in \Z^2 \setminus \{0\}$ attain $k := \min_{y \in \Z^2 \setminus \{0\}} h_P(y) = \lambda_1(P^\star, \Z^2)$. Because $P$ is an integral polygon with $0 \in \inte(P)$, $h_P(y) \in \Z_{\ge 1}$ for all $y \in \Z^2 \setminus \{0\}$, so $k \in \Z_{\ge 1}$ and $y_0$ is primitive. Applying a unimodular transformation $U \in \SL_2(\Z)$ whose second row is $y_0^\top$ (preserving $\Z^2$, origin-symmetry, $G(P)$, $M$, $A$, and $k$), we assume without loss of generality that $y_0 = (0, 1)$, so $P \subseteq \R \times [-k, k]$ and $P$ meets $y = \pm k$ at lattice vertices.
+
+Because $\inte(k P^\star) \cap \Z^2 = \{0\}$, Minkowski's first theorem gives $k^2 \vol_2(P^\star) \le 4$. By Mahler's exact two-dimensional volume product inequality $\vol_2(P)\vol_2(P^\star) \ge 8$~\cite{Mahler1939}, we obtain
+\begin{equation}
+\label{eq:A_lower}
+  A = \vol_2(P) \ge \frac{8}{\vol_2(P^\star)} \ge 2k^2.
+\end{equation}
+In particular, $2k^2 \le A < 4(m+1)^2$.
+
+\medskip
+\noindent\textbf{Step 2: Horizontal chord-length slicing.}
+For $y \in [-k, k]$, let $L(y) := \vol_1(P \cap (\R \times \{y\}))$, and for integers $j \in \{-k, \dots, k\}$ set $L_j := L(j)$ and $n_j := |P \cap (\Z \times \{j\})|$. By symmetry and convexity, $L$ is even, concave on $[-k, k]$, and non-increasing on $[0, k]$: $L_0 \ge L_1 \ge \dots \ge L_k \ge 0$. Since $P \cap (\R \times \{0\}) = [-L_0/2, L_0/2] \times \{0\}$ contains $n_0 = 2\lfloor L_0/2 \rfloor + 1 \le 2m + 1$ lattice points, we must have $L_0 < 2(m+1)$. Consequently,
+\begin{equation}
+\label{eq:A_strip_upper}
+  A = 2\int_0^k L(y)\,dy \le 2k L_0 < 4k(m+1) \implies A \le 4k(m+1) - 1.
+\end{equation}
+On the other hand, concavity of $L$ on each unit interval $[j, j+1]$ ($0 \le j \le k-1$) gives $\int_j^{j+1} L(y)\,dy \ge \frac{1}{2}(L_j + L_{j+1})$, so summing over $j$ yields
+\begin{equation}
+\label{eq:A_trap}
+  A = 2\sum_{j=0}^{k-1} \int_j^{j+1} L(y)\,dy \ge L_0 + 2\sum_{j=1}^{k-1} L_j + L_k.
+\end{equation}
+Moreover, concavity on $[0, k]$ gives $A = 2\int_0^k L(y)\,dy \ge k(L_0 + L_k) \ge 2k L_k$, whence $L_k \le A/(2k)$. Since every closed interval of length $L$ contains at most $\lfloor L \rfloor + 1 \le L + 1$ integers, $n_j \le L_j + 1$ for every $j$, and~\eqref{eq:A_trap} implies
+\begin{equation}
+\label{eq:G_master}
+\begin{aligned}
+  G(P) &= n_0 + 2\sum_{j=1}^{k-1} n_j + 2 n_k \le \left(L_0 + 2\sum_{j=1}^{k-1} L_j + L_k\right) + L_k + 2k + 1 \\
+       &\le A + L_k + 2k + 1 \le \left(1 + \frac{1}{2k}\right)A + 2k + 1.
+\end{aligned}
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 3: Case $k = 1$ (exact bound and uniqueness).}
+When $k = 1$, all vertices of the integral polygon $P$ lie on the three lines $y \in \{-1, 0, 1\}$, so $L(y)$ is affine on $[0, 1]$ and $[-1, 0]$, yielding the exact identity $A = L_0 + L_1$. The top edge $P \cap (\R \times \{1\})$ has integer endpoints, so $L_1 \in \Z_{\ge 0}$ and $n_1 = L_1 + 1$. Since $A \in \Z$ and $L_1 \in \Z$, we have $L_0 = A - L_1 \in \Z_{\ge 1}$ (as $0 \in \inte(P)$ forces $L_0 > 0$), with $0 \le L_1 \le L_0 \le 2m + 1$.
+
+If $L_0 = 1$, then $L_1 \le 1$ and $A = 1 + L_1 \ge 2$ force $L_1 = 1$, $A = 2$, $n_0 = 1$, $n_1 = 2$, $G(P) = 5$, and $4 G(P)^2 = 100 < 162 = 9(3)^2(2) \le 9(2m+1)^2 A$.
+
+If $L_0 \ge 2$, write $L_0 \in \{2j, 2j+1\}$ for an integer $j \ge 1$. Then $n_0 = 2j + 1 \le 2m + 1$ (so $j \le m$), $G(P) = 2j + 3 + 2L_1$, and $A = L_0 + L_1$. Thus it suffices to verify
+\[
+  4(2j + 3 + 2L_1)^2 \le 9(2j + 1)^2 (L_0 + L_1) \qquad (0 \le L_1 \le L_0),
+\]
+with equality if and only if $j = m = 1$ and $L_0 = L_1 = 2$. Because $L_1 \mapsto 4(2j + 3 + 2L_1)^2 - 9(2j + 1)^2(L_0 + L_1)$ is a strictly convex quadratic in $L_1$ (leading coefficient $16 > 0$), its maximum on $[0, L_0]$ occurs at $L_1 = 0$ or $L_1 = L_0$. Setting $u := j - 1 \ge 0$, direct expansion of all four endpoint differences yields:
+\begin{align*}
+  L_0 = 2j,\; L_1 = 0:&\quad 9(2j+1)^2(2j) - 4(2j+3)^2 = 2(36u^3 + 136u^2 + 149u + 31) > 0, \\
+  L_0 = 2j,\; L_1 = 2j:&\quad 9(2j+1)^2(4j) - 4(6j+3)^2 = 36(j - 1)(2j + 1)^2 \ge 0, \\
+  L_0 = 2j+1,\; L_1 = 0:&\quad 9(2j+1)^2(2j+1) - 4(2j+3)^2 = 72u^3 + 308u^2 + 406u + 143 > 0, \\
+  L_0 = 2j+1,\; L_1 = 2j+1:&\quad 9(2j+1)^2(4j+2) - 4(6j+5)^2 = 2(72u^3 + 252u^2 + 222u + 1) > 0.
+\end{align*}
+Hence~\eqref{eq:d2_sq} holds for all $k = 1$, with equality if and only if $m = j = 1$ and $L_0 = L_1 = 2$. In that equality case, $A = 4$, $P \cap (\R \times \{1\}) = [c, c+2] \times \{1\}$ for some $c \in \Z$, and $P \cap (\R \times \{0\}) = [-1, 1] \times \{0\}$. Since $P_0 := \conv\{\pm(c,1), \pm(c+2,1)\} \subseteq P$ already has area $4 = A$, we have $P = P_0$. The unimodular shear $(x_1, x_2) \mapsto (x_1 - (c+1)x_2, x_2) \in \SL_2(\Z)$ maps $P_0$ onto $[-1, 1]^2$.
+
+\medskip
+\noindent\textbf{Step 4: Case $k \ge 2$ (strict inequality).}
+We show $4 G(P)^2 < 9(2m+1)^2 A$ for all $k \ge 2$. First consider pairs $(m, k) \notin \{(1, 2), (2, 3), (2, 4)\}$. By~\eqref{eq:G_master}, it suffices to prove
+\begin{equation}
+\label{eq:kge2_master}
+  (2k + 1)^2 (A + 2k)^2 < 9 k^2 (2m + 1)^2 A \qquad \text{for all } A \in [A_{\min}, A_{\max}],
+\end{equation}
+where $A_{\min} := 2k^2$ and $A_{\max} := \min\{4(m+1)^2 - 1,\; 4k(m+1) - 1\}$ (from~\eqref{eq:A_upper}, \eqref{eq:A_lower}, \eqref{eq:A_strip_upper}). Since $A \mapsto (A + 2k)^2 / A = A + 4k + 4k^2/A$ is convex on $(0, \infty)$, it suffices to verify~\eqref{eq:kge2_master} at the two endpoints $A = A_{\min}$ and $A = A_{\max}$:
+\begin{itemize}
+  \item \emph{Left endpoint $A = 2k^2$ for all $m \ge 3$, $k \ge 2$:} Inequality~\eqref{eq:kge2_master} reduces to $2(2k+1)^2(k+1)^2 < 9k^2(2m+1)^2$. Since $k \ge 2$, we have $2(2k+1)(k+1) = 4k^2 + 6k + 2 \le k(4k + 7)$. From $2k^2 < 4(m+1)^2$ we have $(4k)^2 < 2(4(m+1))^2$, and from $m \ge 3$ we have $7^2 = 49 \le 50 \le 2(2m-1)^2$. Multiplying yields $(4k \cdot 7)^2 < (2 \cdot 4(m+1)(2m-1))^2$, so $4k \cdot 7 < 2 \cdot 4(m+1)(2m-1)$, and expanding $(4k + 7)^2$ gives
+  \[
+    (4k + 7)^2 < 2\big(4(m+1) + (2m-1)\big)^2 = 2(6m + 3)^2 = 18(2m + 1)^2.
+  \]
+  Multiplying by $k^2/2$ yields $2(2k+1)^2(k+1)^2 \le \frac{1}{2}k^2(4k+7)^2 < 9k^2(2m+1)^2$.
+  \item \emph{Right endpoint for $k = 2$ and all $m \ge 2$:} Here $A_{\max} < 8(m+1)$, so~\eqref{eq:kge2_master} follows from $25(8(m+1) + 4)^2 < 36(2m+1)^2 \cdot 8(m+1)$, i.e., $(40m + 60)^2 < 288(2m+1)^2(m+1)$. Setting $u := m - 2 \ge 0$, the difference is $1152u^3 + 7616u^2 + 13280u + 2000 > 0$.
+  \item \emph{Right endpoint for $k \ge 3$ and all $m \ge 4$:} Here $A_{\max} < 4(m+1)^2$, so taking square roots in~\eqref{eq:kge2_master} it suffices to show $(2k+1)(4(m+1)^2 + 2k) < 6k(2m+1)(m+1)$. From $2k^2 < 4(m+1)^2$ we have $(2k)^2 < 8(m+1)^2 < 9(m+1)^2$, hence $2k < 3(m+1)$ and $4k + 2 \le 6(m+1)$. Therefore
+  \begin{align*}
+    6k(2m+1)(m+1) &- (2k+1)\big(4(m+1)^2 + 2k\big) \\
+    &= k\big(6(2m+1)(m+1) - 8(m+1)^2 - (4k+2)\big) - 4(m+1)^2 \\
+    &\ge 3(m+1)(4m - 8) - 4(m+1)^2 = (m+1)(8m - 28) > 0.
+  \end{align*}
+  \item \emph{Remaining five pairs with $m \in \{2, 3\}$:} For $(m, k) \in \{(2,2), (3,2), (3,3), (3,4), (3,5)\}$,~\eqref{eq:kge2_master} holds directly at both endpoints $A_{\min}$ and $A_{\max}$ (exact integer values are listed in Appendix Table~\ref{tab:d2_finite}).
+\end{itemize}
+
+Finally, for the three exceptional pairs $(m, k) \in \{(1, 2), (2, 3), (2, 4)\}$ (all satisfying $k > m$), we invoke the following observation: \emph{for any integer $j \ge m + 1$, no lattice point $(x, j) \in P \cap (\Z \times \{j\})$ can satisfy $j \mid x$.} Indeed, if $x = q j$ ($q \in \Z$), then $v := (q, 1) \in \Z^2 \setminus \{0\}$ satisfies $j v \in P$, so $\{-j v, \dots, j v\} \subseteq P \cap \R v$, yielding $G(P \cap \R v) \ge 2j + 1 \ge 2m + 3 > M$, contradiction. Since $P \cap (\Z \times \{j\})$ is a block of consecutive integers omitting all multiples of $j$, we obtain $n_j \le j - 1$, and when $j = k$ (integer endpoints) $L_k = n_k - 1 \le k - 2$.
+\begin{itemize}
+  \item $(m, k) = (1, 2)$: For $j = 2 > 1$, $n_2 \le 1$ ($L_2 = 0$). Also $n_0 \le 3$ and $L_1 \le L_0 < 4$ gives $n_1 \le 4$. If $n_1 \le 3$, then $G(P) \le 3 + 6 + 2 = 11$ and $A \ge 2(2)^2 = 8$, so $4 G(P)^2 \le 484 < 648 = 9(3)^2(8) \le 9M^2 A$. If $n_1 = 4$, then $L_0 \ge L_1 \ge 3$, so~\eqref{eq:A_trap} gives $A \ge 3 + 6 + 0 = 9$ while $G(P) \le 3 + 8 + 2 = 13$, whence $4 G(P)^2 \le 676 < 729 = 9(3)^2(9) \le 9M^2 A$.
+  \item $(m, k) = (2, 3)$: For $j = 3 > 2$, $L_3 \le 1$, so~\eqref{eq:G_master} yields $G(P) \le A + 1 + 6 + 1 = A + 8$ on $A \in [18, 35]$. Convexity of $(A+8)^2/A$ reduces the check to the endpoints: $4(26)^2 = 2704 < 4050 = 9(5)^2(18)$ and $4(43)^2 = 7396 < 7875 = 9(5)^2(35)$.
+  \item $(m, k) = (2, 4)$: For $j = 3, 4 > 2$, we have $n_3 \le 2$ and $n_4 \le 3$. Together with $n_0 \le 5$ and $n_1, n_2 \le 6$ (from $L_j \le L_0 < 6$), we get $G(P) \le 5 + 2(6 + 6 + 2 + 3) = 39$, while $A \ge 2(4)^2 = 32$, giving $4 G(P)^2 \le 6084 < 7200 = 9(5)^2(32) \le 9M^2 A$.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:d2}.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:covering}}{Theorem 1.2} and \texorpdfstring{Corollary~\ref{cor:classes}}{Corollary 1.3}: Symmetric Covering Reduction}
+\label{sec:covering}
+
+\begin{proof}[Proof of Theorem~\ref{thm:covering}]
+\emph{Part (a).} Since $K \in \Kos^n$ has $0 \in \inte(K)$, the central section $M := K \cap L$ is a full-dimensional origin-symmetric convex body in the $k$-dimensional space $L$, with norm $\|\cdot\|_M$. Let $\Lambda := \Z^n \cap A = x_0 + \Lambda_0$ ($x_0 \in \Lambda$). Fix a lexicographic total order $\prec$ on $\Lambda_0$ via a lattice basis, and define the tie-broken Voronoi cell in $\|\cdot\|_M$:
+\[
+  F_0 := \big\{x \in L : \|x\|_M \le \|x - z\|_M \;\forall z \in \Lambda_0,\; \text{and } 0 \prec z \text{ whenever } \|x\|_M = \|x - z\|_M\big\}.
+\]
+Then $F_0$ is Borel measurable, the translates $\{z + F_0 : z \in \Lambda_0\}$ partition $L$ pairwise disjointly, $\vol_k(F_0) = \det(\Lambda_0)$, and by definition of the covering radius $\mu_0 = \mu_{\Lambda_0}(M)$ (attained by compactness of $M$ and discreteness of $\Lambda_0$), every $x \in F_0$ satisfies $\|x\|_M \le \mu_0$. Hence $F_0 \subseteq \mu_0 M$ and, by symmetry of $M$, $-F_0 \subseteq \mu_0 M$.
+
+If $K \cap \Lambda = \emptyset$, \eqref{eq:sym_cover} is trivial. Otherwise, the sets $\{z + F_0 : z \in K \cap \Lambda\}$ are pairwise disjoint subsets of $(K \cap A) + F_0 \subseteq (K \cap A) + \mu_0 M$, so
+\begin{equation}
+\label{eq:cover_ub}
+  G(K \cap A)\,\det(\Lambda_0) \le \vol_k\big((K \cap A) + \mu_0(K \cap L)\big).
+\end{equation}
+For any $a \in K \cap A$ and $b \in K \cap L$, convexity of $K$ gives $\frac{1}{1+\mu_0} a + \frac{\mu_0}{1+\mu_0} b \in K \cap (\frac{t}{1+\mu_0} + L)$. Thus
+\[
+  \frac{1}{1+\mu_0}\big((K \cap A) + \mu_0(K \cap L)\big) \subseteq K \cap \left(\frac{t}{1+\mu_0} + L\right).
+\]
+Taking $k$-dimensional volume and applying Brunn's concavity principle for origin-symmetric convex bodies~\cite{Schneider2014}, we obtain
+\begin{equation}
+\label{eq:brunn_hull}
+  \vol_k\big((K \cap A) + \mu_0(K \cap L)\big) \le (1 + \mu_0)^k\, \vol_k\!\left(K \cap \left(\frac{t}{1+\mu_0} + L\right)\right) \le (1 + \mu_0)^k\, \vol_k(K \cap L).
+\end{equation}
+On the other hand, since $\mu_0 < 1$, for every $x \in (1 - \mu_0) M$ there exists $z \in \Lambda_0$ with $x \in z + F_0$, i.e., $z - x \in -F_0 \subseteq \mu_0 M$. Convexity of $M$ gives $z = x + (z - x) \in (1 - \mu_0)M + \mu_0 M = M = K \cap L$. Hence $(1 - \mu_0)M \subseteq \bigcup_{z \in K \cap \Lambda_0} (z + F_0)$, so
+\begin{equation}
+\label{eq:cover_lb}
+  (1 - \mu_0)^k \vol_k(K \cap L) \le G(K \cap L)\,\det(\Lambda_0).
+\end{equation}
+Combining~\eqref{eq:cover_ub}, \eqref{eq:brunn_hull}, and~\eqref{eq:cover_lb} yields~\eqref{eq:sym_cover}.
+
+\medskip
+\noindent\emph{Part (b).} Let $A \subset \R^n$ be a $k$-dimensional affine plane. If $\dim_{\aff}(K \cap A \cap \Z^n) \le k - 1$, then $L_1 := \spann(K \cap A \cap \Z^n)$ has dimension at most $k$; extending $L_1$ to any $k$-dimensional central plane $L'$ gives $G(K \cap A) \le G(K \cap L')$. Assume now that $\Lambda := \Z^n \cap A$ is a $k$-dimensional affine lattice, and set $L := A - A$, $\Lambda_0 := \Z^n \cap L$, $\mu_0 := \mu_{\Lambda_0}(K \cap L)$, and $W := \omega_{\mathrm{sym}}(K \cap L) \ge 1$.
+
+Fix any $\tau \in (0, 1/2)$. If $\mu_0 \le \tau$, then Part (a) gives $G(K \cap A) \le \left(\frac{1+\tau}{1-\tau}\right)^k G(K \cap L)$. If $\mu_0 > \tau$, then by definition of $\omega_{\mathrm{sym}}(K \cap L)$,
+\[
+  \wdt_{\Lambda_0}(K \cap L) \le \frac{W}{\mu_0} < \frac{W}{\tau}.
+\]
+Because $K$ is origin-symmetric and convex, $\frac{1}{2}(x - y) \in K \cap L$ for all $x, y \in K \cap A$, so $(K \cap A) - (K \cap A) \subseteq 2(K \cap L)$. Hence for every $u \in \Lambda_0^\star \setminus \{0\}$,
+\[
+  \max_{x \in K \cap A} \langle u, x \rangle - \min_{y \in K \cap A} \langle u, y \rangle = \max_{x, y \in K \cap A} \langle u, x - y \rangle \le 2\max_{z \in K \cap L} \langle u, z \rangle,
+\]
+and minimizing over $u \in \Lambda_0^\star \setminus \{0\}$ gives $\wdt_\Lambda(K \cap A) \le \wdt_{\Lambda_0}(K \cap L) < W/\tau$. Letting $u_0 \in \Lambda_0^\star \setminus \{0\}$ attain $\wdt_\Lambda(K \cap A)$, the linear functional $x \mapsto \langle u_0, x - x_0 \rangle$ takes at most $\lfloor \wdt_\Lambda(K \cap A) \rfloor + 1 \le \lfloor W/\tau \rfloor + 1$ integer values on $K \cap \Lambda$. By the pigeonhole principle, there exists a $(k-1)$-dimensional affine lattice plane $B \subset A$ with $G(K \cap A) \le (\lfloor W/\tau \rfloor + 1)\, G(K \cap B)$. Setting $L'$ to be a $k$-dimensional central plane containing $\spann(B)$ proves~\eqref{eq:sym_Q_inf}.
+
+To deduce~\eqref{eq:sym_Q_asym}, let $k \ge 2$ and $W := \omega_{\mathrm{sym}}(k)$. Because the cross-polytope $B_1^2 \subset \R^2$ with $\Z^2$ has $\wdt(B_1^2) = 2$ and $\mu(B_1^2) = 1$ (since $(1/2, 1/2)$ lies at $\|\cdot\|_{B_1^2}$-distance $1$ from $\Z^2$), monotonicity of $\omega_{\mathrm{sym}}$ gives $W \ge \omega_{\mathrm{sym}}(2) \ge 2$, so $2k W \ge 8 > e^2$. Parameterize $\tau = \frac{u}{2k + u}$ with $u \in (0, 2k)$ so that $\tau \in (0, 1/2)$, $\left(\frac{1+\tau}{1-\tau}\right)^k = \left(1 + \frac{u}{k}\right)^k < e^u$, and $\frac{W}{\tau} + 1 = \frac{2k W}{u} + W + 1$. Set
+\[
+  u := \ln(2k W) - \ln\ln(2k W) > 0.
+\]
+If $u < 2k$, this choice gives $e^u = \frac{2k W}{\ln(2k W)} < \frac{2k W}{u} + W + 1$, establishing~\eqref{eq:sym_Q_asym}. (If $u \ge 2k$, then $2k W / \ln(2k W) \ge e^{2k}$; choosing $\tau$ arbitrarily close to $1/2$ gives $\left(\frac{1+\tau}{1-\tau}\right)^k \to 3^k < e^{2k} \le \frac{2k W}{u}$ and $\frac{W}{\tau} + 1 \to 2W + 1 \le \frac{2k W}{u} + W + 1$, so~\eqref{eq:sym_Q_asym} still holds unconditionally.)
+
+Finally, for~\eqref{eq:sym_d}, let $K \in \Kos^n$ have $\dim(K \cap \Z^n) = n$. Slicing $K$ orthogonal to a width-attaining vector $y_0 \in \Z^n \setminus \{0\}$ yields an affine hyperplane $A$ with $G(K) \le (\lfloor \wdt(K) \rfloor + 1)\, G(K \cap A)$. Since $\wdt(K) \ge 2$,~\eqref{eq:wdt_vol_general} gives $\lfloor \wdt(K) \rfloor + 1 \le \frac{3}{2}\wdt(K) < \frac{6}{\pi}(n!)^{1/n}\vol_n(K)^{1/n}$, and applying~\eqref{eq:sym_Q_asym} to $G(K \cap A)$ with $k = n - 1$ proves~\eqref{eq:sym_d}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:classes}]
+Part (i) follows immediately from~\eqref{eq:sym_Q_asym} and~\eqref{eq:sym_d} upon substituting Banaszczyk's theorem $\omega_{\mathrm{sym}}(k) \le C k(1 + \log k)$~\cite{Banaszczyk1996} (or Letwin-Reis-Rothvoss $\omega(k) = O(k\sqrt{\log k})$~\cite{LetwinReisRothvoss2026}) and $(n!)^{1/n} \le n$.
+
+For Part (ii), if $E \in \Kos^n$ is an ellipsoid, then every central $k$-section $E \cap L$ is a $k$-dimensional ellipsoid. By Banaszczyk's Euclidean transference theorem~\cite[Theorem~2.2]{Banaszczyk1993}, every $k$-dimensional lattice $\Lambda \subset \R^k$ satisfies $\mu_\Lambda(B_2^k)\,\lambda_1(B_2^k, \Lambda^\star) \le k/2$, hence $\omega_{\mathrm{sym}}(E \cap L) \le k$. Plugging $W = k$ into~\eqref{eq:sym_Q_asym} gives $Q_k^{\mathrm{ell}} \le \frac{2k^2}{\ln(2k^2) - \ln\ln(2k^2)} + k + 1 = (1 + o(1))\frac{k^2}{\ln k}$. Combining with~\eqref{eq:wdt_vol_ell}, $\lfloor \wdt(E) \rfloor + 1 \le \frac{3}{2}\wdt(E) \le \frac{6}{\omega_n^{2/n}}\vol_n(E)^{1/n}$, and Stirling's asymptotic $\omega_n^{-2/n} = (1 + o(1))\frac{n}{2\pi e}$ yields $d_n^{\mathrm{ell}} \le (1 + o(1))\frac{3}{\pi e}\frac{n^3}{\ln n}$.
+
+For Part (iii), the $K$-convexity constant $K(X)$ of a normed space $X$ is monotone under passage to subspaces ($K(Y) \le K(X)$ for every subspace $Y \subseteq X$). Hence every central $k$-section $K \cap L$ satisfies $K(X_{K \cap L}) \le K(X_K) \le C_0$. By~\cite[Theorem~2.1]{Banaszczyk1996}, $\omega_{\mathrm{sym}}(K \cap L) \le C_1 K(X_{K \cap L})\, k \le C_1 C_0 k$, and substituting into~\eqref{eq:sym_Q_inf} and~\eqref{eq:sym_d} yields the claim.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:prism}}{Theorem 1.4}: Oblique Lattice Prisms and \texorpdfstring{$Q_k > k/(2\ln k)$}{Qk > k/(2 ln k)}}
+\label{sec:prism}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prism}]
+\emph{Step 1: Exact value $Q_1 = 4/3$.}
+Let $K \in \Kos^n$ and let $A = x_0 + L$ be a $1$-dimensional affine line containing $r := G(K \cap A) \ge 1$ lattice points. If $r \le 3$, pick any $u \in K \cap A \cap \Z^n$; if $u = 0$ then $A = L$ and the ratio is $1$, while if $u \ne 0$ then $\{-u, 0, u\} \subseteq K \cap \R u$, giving $\max_{L'} G(K \cap L') \ge 3$ and ratio $\le 1 < 4/3$. If $r \ge 4$, then the $r$ lattice points in $K \cap A$ span a segment of length at least $r - 1$ in units of the primitive generator $v_0$ of $\Z^n \cap L$, so by symmetry and convexity $(K \cap A) - (K \cap A) \subseteq 2(K \cap L)$ implies that $K \cap L$ contains $\left[-\frac{r-1}{2}, \frac{r-1}{2}\right] v_0$. Hence $G(K \cap L) \ge 2\lfloor (r-1)/2 \rfloor + 1$. For every integer $r \ge 4$, we have $3r \le 4(2\lfloor (r-1)/2 \rfloor + 1)$ (with equality at $r = 4$ and strict inequality for $r \ge 5$). Thus $Q_1 \le 4/3$.
+
+\medskip
+\noindent\emph{Step 2: Lattice-point counts on the oblique prism $K_{k,M}$.}
+Fix $k \ge 1$ and an odd integer $M = 2m + 1 \ge 1$, and let
+\[
+  K_{k,M} := \conv\!\Big(\pm\big([0, M]^k \times \{1\}\big)\Big) \subset \R^{k+1}.
+\]
+Clearly $K_{k,M} \in \Kos^{k+1}$ and $K_{k,M} \subseteq \R^k \times [-1, 1]$, so every lattice point of $K_{k,M}$ has $x_{k+1} \in \{-1, 0, 1\}$.
+\begin{itemize}
+  \item On $x_{k+1} = 1$: $K_{k,M} \cap \{x_{k+1} = 1\} = [0, M]^k \times \{1\}$, containing $\{0, 1, \dots, M\}^k \times \{1\}$, so $G(K_{k,M} \cap \{x_{k+1} = 1\}) = (M + 1)^k$. By symmetry, $G(K_{k,M} \cap \{x_{k+1} = -1\}) = (M + 1)^k$.
+  \item On $x_{k+1} = 0$: every point in $K_{k,M} \cap \{x_{k+1} = 0\}$ has the form $\frac{1}{2}(u, 1) + \frac{1}{2}(-v, -1) = \left(\frac{u - v}{2}, 0\right)$ with $u, v \in [0, M]^k$, so
+  \[
+    K_{k,M} \cap \{x_{k+1} = 0\} = \left[-\frac{M}{2}, \frac{M}{2}\right]^k \times \{0\} = \left[-m - \frac{1}{2}, m + \frac{1}{2}\right]^k \times \{0\}.
+  \]
+  Because $M = 2m + 1$ is odd, the integer points in this slice are precisely $\{-m, \dots, m\}^k \times \{0\}$, of cardinality $(2m + 1)^k = M^k$. (Notice that taking $M$ even would yield $(M+1)^k$ lattice points on $x_{k+1} = 0$ and eliminate the separation entirely.)
+  \item On any non-horizontal central hyperplane $H = \{x \in \R^{k+1} : \langle a, x \rangle = 0\}$ ($a \ne 0$, $a$ not parallel to $e_{k+1}$): there exists $j \in \{1, \dots, k\}$ with $a_j \ne 0$. On the slice $x_{k+1} = 1$, for each fixed choice of the $k - 1$ coordinates $(x_i)_{i \in \{1,\dots,k\} \setminus \{j\}} \in \{0, \dots, M\}^{k-1}$, the linear equation $\sum_{i=1}^k a_i x_i + a_{k+1} = 0$ has at most one solution $x_j$, so $|K_{k,M} \cap H \cap \{x_{k+1} = 1\}| \le (M + 1)^{k-1}$. By symmetry, $|K_{k,M} \cap H \cap \{x_{k+1} = -1\}| \le (M + 1)^{k-1}$, and identically $|K_{k,M} \cap H \cap \{x_{k+1} = 0\}| \le M^{k-1}$. Summing over $x_{k+1} \in \{-1, 0, 1\}$ gives
+  \[
+    G(K_{k,M} \cap H) \le 2(M + 1)^{k-1} + M^{k-1}.
+  \]
+\end{itemize}
+Comparing $G(K_{k,M} \cap \{x_{k+1} = 1\}) = (M + 1)^k$ against $\max\{M^k,\; 2(M+1)^{k-1} + M^{k-1}\}$ establishes~\eqref{eq:Qk_lower_exact}. Taking $k = 1, m = 1$ ($M = 3$) gives $Q_1 \ge 4/3$, completing $Q_1 = 4/3$.
+
+\medskip
+\noindent\emph{Step 3: Proof of $Q_k > k/(2\ln k)$ for all $k \ge 2$.}
+For $2 \le k \le 19$, the explicit odd choices of $M$ listed in Appendix Table~\ref{tab:prism_certs} satisfy both $(M+1)^k/M^k > k/(2\ln k)$ and $(M+1)^k/(2(M+1)^{k-1} + M^{k-1}) > k/(2\ln k)$, verified in exact rational arithmetic (and in Lean~4 against certified rational lower bounds on $2\ln k$).
+
+Now let $k \ge 20$, and choose the odd integer
+\[
+  M := 2\left\lceil \frac{k}{2\ln k} \right\rceil + 1.
+\]
+Then $\frac{k}{\ln k} + 1 \le M < \frac{k}{\ln k} + 3$. We bound both terms in~\eqref{eq:Qk_lower_exact}:
+\begin{enumerate}
+  \item \emph{Horizontal term $((M+1)/M)^k$:} Using the elementary inequality $\ln(1 + x) \ge \frac{x}{1 + x/2}$ for $x > 0$ (which follows from $f(x) = \ln(1+x) - \frac{2x}{2+x}$ satisfying $f(0) = 0$ and $f'(x) = \frac{x^2}{(1+x)(2+x)^2} > 0$), we obtain
+  \[
+    k\ln\!\left(1 + \frac{1}{M}\right) \ge \frac{k}{M + 1/2} > \frac{k}{k/\ln k + 7/2} = \frac{\ln k}{1 + \frac{7\ln k}{2k}} \ge \ln k - \frac{7(\ln k)^2}{2k}.
+  \]
+  On $[20, \infty)$ (note $20 > e^2$), the function $k \mapsto \frac{7(\ln k)^2}{2k}$ is strictly decreasing (its derivative is $\frac{7\ln k(2 - \ln k)}{2k^2} < 0$), while $k \mapsto \ln(2\ln k)$ is strictly increasing. Evaluating at $k = 20$ gives
+  \[
+    \frac{7(\ln 20)^2}{40} < 1.570523 < 1.790335 < \ln(2\ln 20).
+  \]
+  Hence $k\ln(1 + 1/M) > \ln k - \ln(2\ln k) = \ln\!\left(\frac{k}{2\ln k}\right)$, i.e., $\left(1 + \frac{1}{M}\right)^k > \frac{k}{2\ln k}$.
+  \item \emph{Non-horizontal term $(M+1)/(2 + (M/(M+1))^{k-1})$:} Since $M + 1 \ge \frac{k}{\ln k} + 2$, the desired inequality $\frac{M+1}{2 + (M/(M+1))^{k-1}} > \frac{k}{2\ln k}$ is equivalent to $2(M+1) > \frac{k}{\ln k}\big(2 + (M/(M+1))^{k-1}\big)$, which follows from
+  \[
+    \frac{k}{\ln k}\left(\frac{M}{M+1}\right)^{k-1} < 4.
+  \]
+  Using $1 - x \le e^{-x}$ and $M + 1 < \frac{k}{\ln k} + 4$, we have $\left(\frac{M}{M+1}\right)^{k-1} \le \exp\!\left(-\frac{k-1}{k/\ln k + 4}\right)$, so taking logarithms it suffices to prove
+  \[
+    \ln k - \frac{k-1}{k/\ln k + 4} = \frac{4(\ln k)^2 + \ln k}{k + 4\ln k} < \ln 4 + \ln\ln k.
+  \]
+  Set $h(k) := \frac{4(\ln k)^2 + \ln k}{k + 4\ln k} = \frac{4\ln k + 1}{k/\ln k + 4}$ and substitute $t := \ln k \ge \ln 20 > 2.99$. Differentiating $h(e^t) = \frac{4t + 1}{e^t/t + 4}$ with respect to $t$ yields numerator $4(e^t/t + 4) - (4t + 1)e^t(t - 1)/t^2 = 16 - e^t(4t^2 - 7t - 1)/t^2$. For $t \ge \ln 20$, we have $4t^2 - 7t - 1 > 13.8$ and $e^t/t^2 > 2.23$ (both strictly increasing for $t \ge 2$), so $e^t(4t^2 - 7t - 1)/t^2 > 30 > 16$. Hence $h(k)$ is strictly decreasing on $[20, \infty)$, and evaluating at $k = 20$ gives
+  \[
+    \frac{4(\ln 20)^2 + \ln 20}{20 + 4\ln 20} < 1.216067 < 1.386294 < \ln 4 < \ln 4 + \ln\ln k.
+  \]
+\end{enumerate}
+Therefore both competing bounds in~\eqref{eq:Qk_lower_exact} strictly exceed $k/(2\ln k)$ for every $k \ge 2$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:projwidth}}{Theorem 1.5}: Projection-Width Lemma and Linear Regime}
+\label{sec:projwidth}
+
+\begin{proof}[Proof of Theorem~\ref{thm:projwidth}]
+\emph{Part (a).} Let $y_0 \in \Z^n \setminus \{0\}$ attain $\wdt(K) = 2\lambda_1(K^\star, \Z^n)$, and set $\lambda_1 := \|y_0\|_{K^\star} = \frac{1}{2}\wdt(K) > 0$. Necessarily $y_0$ is primitive, so $H_0 := y_0^\perp$ and $\Lambda_0 := \Z^n \cap H_0$ satisfy $\Lambda_0^\star = \pi_{H_0}(\Z^n)$. By section-projection duality for polar bodies~\cite{Schneider2014}, the polar of $K \cap H_0$ inside $H_0$ is $(K \cap H_0)^\star_{H_0} = \pi_{H_0}(K^\star)$, so for every $v' \in H_0$,
+\[
+  \|v'\|_{(K \cap H_0)^\star} = \inf_{\beta \in \R} \|v' + \beta y_0\|_{K^\star}.
+\]
+Take any nonzero $v' \in \Lambda_0^\star \setminus \{0\}$, and pick $v \in \Z^n$ with $\pi_{H_0}(v) = v'$. Then $v = v' + \alpha y_0$ for some $\alpha \in \R$. Since $K^\star$ is compact and $0 \in \inte(K^\star)$, the infimum above is attained at some $\beta^* \in \R$: $\|v' + \beta^* y_0\|_{K^\star} = \|v'\|_{(K \cap H_0)^\star}$. Choose $m \in \Z$ such that $|\alpha - m - \beta^*| \le \frac{1}{2}$, and set $w := v - m y_0 \in \Z^n$. Because $\pi_{H_0}(w) = v' \ne 0$, we have $w \in \Z^n \setminus \{0\}$, so $\|w\|_{K^\star} \ge \lambda_1$. By the triangle inequality and symmetry of $\|\cdot\|_{K^\star}$,
+\begin{align*}
+  \lambda_1 \le \|w\|_{K^\star}
+  &= \big\|(v' + \beta^* y_0) + (\alpha - m - \beta^*) y_0\big\|_{K^\star} \\
+  &\le \|v'\|_{(K \cap H_0)^\star} + |\alpha - m - \beta^*|\,\|y_0\|_{K^\star}
+  \le \|v'\|_{(K \cap H_0)^\star} + \frac{1}{2}\lambda_1.
+\end{align*}
+Hence $\|v'\|_{(K \cap H_0)^\star} \ge \frac{1}{2}\lambda_1$ for all $v' \in \Lambda_0^\star \setminus \{0\}$, and multiplying by $2$ yields $\wdt_{\Lambda_0}(K \cap H_0) \ge \lambda_1 = \frac{1}{2}\wdt(K)$.
+
+To verify sharpness in every dimension $n \ge 2$, consider $K^{(n)} = \{x \in \R^n : |x_n| \le 1,\; |2x_1 + x_n| \le 1,\; |x_i| \le 1 \text{ for } 2 \le i \le n-1\}$. Its lattice points include the $n$ linearly independent vectors $e_n, -e_1 + e_n, e_2, \dots, e_{n-1}$, so $\dim(K^{(n)} \cap \Z^n) = n$. Because $K^{(n)} = \{x : |\langle c_j, x \rangle| \le 1,\; 1 \le j \le n\}$ with $c_1 = 2e_1 + e_n$, $c_n = e_n$, and $c_i = e_i$ ($2 \le i \le n-1$), its polar is $(K^{(n)})^\star = \conv\{\pm c_1, \dots, \pm c_n\}$. Writing any $y = (y_1, \dots, y_n) \in \Z^n$ in the basis $\{c_1, \dots, c_n\}$ as $y = \frac{y_1}{2} c_1 + (y_n - \frac{y_1}{2}) c_n + \sum_{i=2}^{n-1} y_i c_i$, we have
+\[
+  2\|y\|_{(K^{(n)})^\star} = |y_1| + |2y_n - y_1| + 2\sum_{i=2}^{n-1} |y_i|.
+\]
+For every $y \in \Z^n \setminus \{0\}$, if $y_1$ is odd then both $|y_1| \ge 1$ and $|2y_n - y_1| \ge 1$, while if $y_1$ is even then every term is an even nonnegative integer with at least one term $\ge 2$; in all cases $2\|y\|_{(K^{(n)})^\star} \ge 2$, i.e., $\|y\|_{(K^{(n)})^\star} \ge 1$, with equality at $y_0 = e_n$. Hence $\wdt(K^{(n)}) = 2$. On $H_0 = e_n^\perp = \{x_n = 0\}$, the section is $K^{(n)} \cap H_0 = [-1/2, 1/2] \times [-1, 1]^{n-2}$, whose lattice width along $e_1 \in \Lambda_0^\star = \Z^{n-1}$ is $\wdt_{\Lambda_0}(K^{(n)} \cap H_0) = 1 = \frac{1}{2}\wdt(K^{(n)})$.
+
+\medskip
+\noindent\emph{Part (b).} Suppose $\wdt(K) \ge 4(n-1)\,\omega_{\mathrm{sym}}(n-1)$ ($n \ge 2$). Since $\omega_{\mathrm{sym}}(n-1) \ge \omega_{\mathrm{sym}}(1) = 1$, we have $\wdt(K) \ge 4$, so $\lfloor \wdt(K) \rfloor + 1 \le \frac{5}{4}\wdt(K)$. Let $y_0 \in \Z^n \setminus \{0\}$ attain $\wdt(K)$, $H_0 = y_0^\perp$, $\Lambda_0 = \Z^n \cap H_0$, and $\mu_0 := \mu_{\Lambda_0}(K \cap H_0)$. By Part (a) and the symmetric flatness theorem in dimension $n - 1$,
+\[
+  \mu_0 \le \frac{\omega_{\mathrm{sym}}(n-1)}{\wdt_{\Lambda_0}(K \cap H_0)} \le \frac{2\,\omega_{\mathrm{sym}}(n-1)}{\wdt(K)} \le \frac{1}{2(n-1)} \le \frac{1}{2} < 1.
+\]
+Choosing a parallel hyperplane $A = t + H_0$ maximizing $G(K \cap (s + H_0))$, we have $G(K) \le (\lfloor \wdt(K) \rfloor + 1)\, G(K \cap A)$. Applying Theorem~\ref{thm:covering}(a) with $k = n - 1$ gives
+\[
+  G(K \cap A) \le \left(\frac{1 + \mu_0}{1 - \mu_0}\right)^{n-1} G(K \cap H_0) \le \left(\frac{2n - 1}{2n - 3}\right)^{n-1} G(K \cap H_0).
+\]
+We claim $f(n) := \left(\frac{2n - 1}{2n - 3}\right)^{n-1} \le 3$ for all $n \ge 2$, with $\lim_{n \to \infty} f(n) = e$. Indeed, direct rational evaluation gives $f(2) = 3$, $f(3) = 25/9 < 3$, $f(4) = 343/125 < 3$, $f(5) = 6561/2401 < 3$, and $f(6) = 161051/59049 < 3$, while for all $n \ge 7$ we have $\ln f(n) = (n-1)\ln\!\left(1 + \frac{2}{2n-3}\right) < \frac{2(n-1)}{2n-3} = 1 + \frac{1}{2n-3} \le \frac{12}{11} < 1.091 < \ln 3$, so $f(n) < 3$. Combining with $\lfloor \wdt(K) \rfloor + 1 \le \frac{5}{4}\wdt(K) < \frac{5}{\pi}(n!)^{1/n}\vol_n(K)^{1/n}$ from~\eqref{eq:wdt_vol_general} yields~\eqref{eq:large_width}. As $n \to \infty$, $f(n) \to e$, $(\lfloor \wdt(K) \rfloor + 1)/\wdt(K) \to 1$, and $(n!)^{1/n} \sim n/e$, so the leading coefficient is $e \cdot \frac{4}{\pi} \cdot \frac{n}{e} = \frac{4}{\pi} n$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:volume}}{Theorem 1.6}: Sharp \texorpdfstring{$\Theta(\sqrt{n})$}{Theta(sqrt(n))} Volume Slicing}
+\label{sec:volume}
+
+\begin{proof}[Proof of Theorem~\ref{thm:volume}]
+\emph{Upper bound~\eqref{eq:vol_slicing_ub}.}
+Both sides of~\eqref{eq:vol_slicing_ub} are invariant under invertible linear transformations $(K, \Lambda) \mapsto (T K, T \Lambda)$ (with dual vectors transforming as $y \mapsto T^{-\top} y$, so $\vol_{n-1}(T K \cap (T^{-\top} y)^\perp)/\det(T \Lambda \cap (T^{-\top} y)^\perp) = \vol_{n-1}(K \cap y^\perp)/\det(\Lambda \cap y^\perp)$), and separately homogeneous of degree $n$ under $K \mapsto \alpha K$ and of degree $-n$ under $\Lambda \mapsto \beta \Lambda$ ($\alpha, \beta > 0$). Applying an invertible linear transformation and rescaling $K$ and $\Lambda$ independently, we may assume without loss of generality that $\det(\Lambda) = 1$ and that $K$ is in \emph{isotropic position} with $\vol_n(K) = 1$, i.e., $\int_K \langle x, \theta \rangle^2\,dx = L_K^2$ for every $\theta \in S^{n-1}$.
+
+Define the intersection body $I K$ of $K$ via its radial function $\rho_{I K}(\theta) := \vol_{n-1}(K \cap \theta^\perp)$ for $\theta \in S^{n-1}$. Because $K \in \Kos^n$, Busemann's theorem~\cite{Busemann1949} asserts that $I K$ is an origin-symmetric convex body in $\R^n$. For every $\theta \in S^{n-1}$, the marginal density $f_\theta(t) := \vol_{n-1}(K \cap (t\theta + \theta^\perp))$ is an even log-concave probability density on $\R$ with variance $\int_\R t^2 f_\theta(t)\,dt = L_K^2$. By Hensley's theorem~\cite[Lemma~4]{Hensley1980}, every even log-concave probability density $f$ on $\R$ with variance $\sigma^2$ satisfies $f(0)\,\sigma \ge 1/\sqrt{12} = 1/(2\sqrt{3})$. Hence
+\[
+  \rho_{I K}(\theta) = f_\theta(0) \ge \frac{1}{2\sqrt{3}\, L_K} \qquad \text{for all } \theta \in S^{n-1}.
+\]
+Thus $I K \supseteq \frac{1}{2\sqrt{3}\, L_K} B_2^n$, so $\vol_n(I K) \ge (2\sqrt{3}\, L_K)^{-n} \omega_n$.
+
+Set $r := 2\,\vol_n(I K)^{-1/n}$. Then $\vol_n(r\cdot I K) = 2^n = 2^n \det(\Lambda^\star)$, so by Minkowski's first theorem there exists a nonzero vector in $(r\cdot I K) \cap \Lambda^\star$; dividing by its integer content yields a primitive vector $y_0 \in \Lambda^\star \setminus \{0\}$ with $y_0 \in r \cdot I K$. Equivalently,
+\[
+  \frac{\|y_0\|_2}{\vol_{n-1}(K \cap y_0^\perp)} = \|y_0\|_{I K} \le r = \frac{2}{\vol_n(I K)^{1/n}} \le \frac{4\sqrt{3}\, L_K}{\omega_n^{1/n}}.
+\]
+Since $y_0 \in \Lambda^\star$ is primitive and $\det(\Lambda) = 1$, we have $\det(\Lambda \cap y_0^\perp) = \|y_0\|_2$, giving the first inequality in~\eqref{eq:vol_slicing_ub}. The second inequality follows from $\omega_n^{-1/n} = \Gamma(n/2+1)^{1/n}/\sqrt{\pi} \le \sqrt{n/(2\pi)}$ for all $n \ge 2$ (equivalently $\Gamma(x+1) \le x^x$ for all $x = n/2 \ge 1$, with equality at $n = 2$ and strict inequality for $n \ge 3$ by Stirling's bound $\Gamma(x+1) \le \sqrt{2\pi x}(x/e)^x e^{1/(12x)}$ for $x \ge 2$ and direct evaluation at $x = 3/2$). By Klartag and Lehec~\cite{KlartagLehec2024}, $L_K \le C_{\mathrm{KL}}$ is bounded by an absolute constant, giving $O(\sqrt{n})$.
+
+\medskip
+\noindent\emph{Matching lower bound~\eqref{eq:vol_slicing_lb}.}
+By the Minkowski-Hlawka theorem~\cite{Hlawka1943,GruberLekkerkerker1987}, for every $n \ge 2$ there exists a unimodular lattice $\Lambda \subset \R^n$ whose dual $\Lambda^\star$ has Euclidean first minimum
+\[
+  \lambda_1(B_2^n, \Lambda^\star) \ge \left(\frac{2\zeta(n)}{\omega_n}\right)^{1/n}.
+\]
+Take $K = B_2^n$ (or equivalently, apply $T \in \SL_n(\R)$ mapping $\Lambda$ to $\Z^n$ and set $E := T B_2^n$). For every primitive $y_0 \in \Lambda^\star \setminus \{0\}$, we have $\vol_{n-1}(B_2^n \cap y_0^\perp) = \omega_{n-1}$ and $\det(\Lambda \cap y_0^\perp) = \|y_0\|_2 \ge \lambda_1(B_2^n, \Lambda^\star)$. Therefore
+\[
+  \frac{\vol_n(B_2^n)}{\dfrac{\vol_{n-1}(B_2^n \cap y_0^\perp)}{\det(\Lambda \cap y_0^\perp)}\, \vol_n(B_2^n)^{1/n}} = \frac{\omega_n^{1 - 1/n}}{\omega_{n-1}}\,\|y_0\|_2 \ge \frac{\omega_n^{1 - 2/n}}{\omega_{n-1}}\,(2\zeta(n))^{1/n}.
+\]
+Using Stirling's asymptotic $\omega_n/\omega_{n-1} = \sqrt{\pi}\,\Gamma((n+1)/2)/\Gamma(n/2+1) = (1 + o(1))\sqrt{2\pi/n}$, $\omega_n^{-1/n} = (1 + o(1))\sqrt{n/(2\pi e)}$, and $(2\zeta(n))^{1/n} \to 1$, the right-hand side equals $(1 + o(1))\frac{\sqrt{n}}{e\sqrt{2\pi}}$, proving~\eqref{eq:vol_slicing_lb}.
+\end{proof}
+
+\section{Formal Verification and Reproducibility}
+\label{sec:verify}
+
+All finite-dimensional algebraic inequalities, rational certificates, and explicit witnesses in this work are independently verified by four complementary layers in the public MIT companion repository at \url{https://github.com/lluiseriksson/koldobsky-discrete-slicing-bounds}:
+\begin{enumerate}
+  \item \textbf{Zero-float exact rational verification (\texttt{verify/verify\_zero\_float.py}):} Passes an AST self-audit \texttt{AST\_AUDIT=(0,0,0)} (zero float literals, zero \texttt{float()} calls, zero floating-point library imports). All transcendental constants ($\ln k$, $\ln 4$, $\ln(2\ln 20)$, $\pi$, $e$) are bounded from scratch in \texttt{fractions.Fraction} using convergent series with explicit $|y| < 1$ assertions and rigorous geometric/alternating remainder tails. Produces \texttt{verify/certificates.json}.
+  \item \textbf{50-digit arbitrary-precision check (\texttt{verify/hp\_check.py}):} Independently verifies all asymptotic constants, Lambert-$W$ ellipsoid balancing points, $k = 2..500$ prism lower bounds, and Stirling volume bounds at 50 decimal digits via \texttt{mpmath} (\texttt{HP\_ALL\_PASS}).
+  \item \textbf{Adversarial test suite (\texttt{tests/test\_verification.py}):} Runs under \texttt{pytest -v -W error}, including negative controls demonstrating that (i) any constant $c < 3/2$ fails on $[-1,1]^2$ and $c = 1.49$ fails on $K_{1,3}$, (ii) dropping origin-symmetry violates $d_2 = 3/2$ (simplex $\conv\{(0,0),(1,0),(0,1)\}$ gives $3/\sqrt{2} > 3/2$), (iii) even $M = 2m$ collapses the $K_{k,M}$ separation ratio to $1$, and (iv) any constant $c > 1/2$ fails on the Projection-Width witness $K^{(n)}$.
+  \item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization (\texttt{lean/}):} Compiles cleanly under \texttt{lake build} with \texttt{-DwarningAsError=true}, zero Mathlib dependencies, zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or \texttt{grind}, and zero \texttt{Classical.choice}. All 29 audited declarations in \texttt{AuditAxioms.lean} depend only on standard Lean \texttt{Init} axioms contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$.
+\end{enumerate}
+
+\noindent\textbf{Scope honesty.} Table~\ref{tab:lean_scope} delineates the exact boundary between the algebraic/combinatorial statements machine-checked in Lean~4.36.0 and the continuous convex-geometric theorems (Minkowski's first theorem, Mahler's 2D volume product bound, Pick's theorem, Brunn's concavity principle, Banaszczyk's/Letwin-Reis-Rothvoss's flatness theorems, Kuperberg's reverse Blaschke-Santalo inequality, Busemann's theorem, Hensley's inequality, Klartag-Lehec's isotropic constant bound, and Minkowski-Hlawka) established analytically in Sections~\ref{sec:d2} through~\ref{sec:volume}.
+
+\appendix
+\section{Self-Contained Exact Certificates and Lean Scope Table}
+\label{app:certs}
+
+All exact integer and rational parameters below match \texttt{verify/certificates.json} digit-for-digit.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Exact finite $(m, k)$ endpoint verification for Theorem~\ref{thm:d2} (Step~4, $m \in \{2, 3\}$ and the three divisibility cases).}
+\label{tab:d2_finite}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Case $(m, k)$ & $A$ & Inequality verified & LHS & RHS & Margin \\
+\midrule
+$(2, 2)$ & $8$  & $(2k+1)^2(A+2k)^2 < 9k^2(2m+1)^2 A$ & $3{,}600$ & $7{,}200$ & $3{,}600$ \\
+$(2, 2)$ & $23$ & $(2k+1)^2(A+2k)^2 < 9k^2(2m+1)^2 A$ & $18{,}225$ & $20{,}700$ & $2{,}475$ \\
+$(3, 2)$ & $8$  & $(2k+1)^2(A+2k)^2 < 9k^2(2m+1)^2 A$ & $3{,}600$ & $14{,}112$ & $10{,}512$ \\
+$(3, 2)$ & $31$ & $(2k+1)^2(A+2k)^2 < 9k^2(2m+1)^2 A$ & $30{,}625$ & $54{,}684$ & $24{,}059$ \\
+$(3, 3)$ & $18$ & $(2k+1)^2(A+2k)^2 < 9k^2(2m+1)^2 A$ & $28{,}224$ & $71{,}442$ & $43{,}218$ \\
+$(3, 3)$ & $47$ & $(2k+1)^2(A+2k)^2 < 9k^2(2m+1)^2 A$ & $137{,}641$ & $186{,}543$ & $48{,}902$ \\
+$(3, 4)$ & $32$ & $(2k+1)^2(A+2k)^2 < 9k^2(2m+1)^2 A$ & $129{,}600$ & $225{,}792$ & $96{,}192$ \\
+$(3, 4)$ & $63$ & $(2k+1)^2(A+2k)^2 < 9k^2(2m+1)^2 A$ & $408{,}321$ & $444{,}528$ & $36{,}207$ \\
+$(3, 5)$ & $50$ & $(2k+1)^2(A+2k)^2 < 9k^2(2m+1)^2 A$ & $435{,}600$ & $551{,}250$ & $115{,}650$ \\
+$(3, 5)$ & $63$ & $(2k+1)^2(A+2k)^2 < 9k^2(2m+1)^2 A$ & $644{,}809$ & $694{,}575$ & $49{,}766$ \\
+\midrule
+$(1, 2)$, $n_1 \le 3$ & $8$ & $4 G^2 < 9 M^2 A$ ($G \le 11$) & $484$ & $648$ & $164$ \\
+$(1, 2)$, $n_1 = 4$   & $9$ & $4 G^2 < 9 M^2 A$ ($G \le 13$) & $676$ & $729$ & $53$ \\
+$(2, 3)$              & $18$ & $4(A+8)^2 < 9 M^2 A$ & $2{,}704$ & $4{,}050$ & $1{,}346$ \\
+$(2, 3)$              & $35$ & $4(A+8)^2 < 9 M^2 A$ & $7{,}396$ & $7{,}875$ & $479$ \\
+$(2, 4)$              & $32$ & $4 G^2 < 9 M^2 A$ ($G \le 39$) & $6{,}084$ & $7{,}200$ & $1{,}116$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Exact oblique prism lower-bound certificates $Q_k(K_{k,M}) > k/(2\ln k)$ for $k = 2, \dots, 19$ (Theorem~\ref{thm:prism}). Here $\text{LB}(2\ln k) = \text{num}/1000 \le 2\ln k$ is certified in exact rational arithmetic; $\lfloor 10^6 Q_k(K_{k,M}) \rfloor / 10^6$ is the exact decimal truncation.}
+\label{tab:prism_certs}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & $M$ & $\text{num}$ ($\le 2000\ln k$) & $Q_k(K_{k,M})$ exact decimal floor & $k/(\text{num}/1000)$ & Strictly $>$ \\
+\midrule
+$2$  & $3$  & $1386$ & $1.454545$ ($16/11$)       & $1.443001$ & Yes \\
+$3$  & $5$  & $2197$ & $1.728000$ ($216/125$)     & $1.365498$ & Yes \\
+$4$  & $5$  & $2772$ & $2.073600$ ($1296/625$)    & $1.443001$ & Yes \\
+$5$  & $5$  & $3218$ & $2.417158$ ($7776/3217$)   & $1.553760$ & Yes \\
+$6$  & $5$  & $3583$ & $2.498045$ ($46656/18677$) & $1.674574$ & Yes \\
+$7$  & $7$  & $3891$ & $2.546499$                 & $1.799023$ & Yes \\
+$8$  & $7$  & $4158$ & $2.910285$                 & $1.924002$ & Yes \\
+$9$  & $7$  & $4394$ & $3.326040$                 & $2.048248$ & Yes \\
+$10$ & $7$  & $4605$ & $3.477266$                 & $2.171553$ & Yes \\
+$11$ & $7$  & $4795$ & $3.535012$                 & $2.294056$ & Yes \\
+$12$ & $9$  & $4969$ & $3.540706$                 & $2.414973$ & Yes \\
+$13$ & $9$  & $5129$ & $3.934117$                 & $2.534607$ & Yes \\
+$14$ & $9$  & $5278$ & $4.371242$                 & $2.652520$ & Yes \\
+$15$ & $9$  & $5416$ & $4.486783$                 & $2.769572$ & Yes \\
+$16$ & $9$  & $5545$ & $4.533315$                 & $2.885482$ & Yes \\
+$17$ & $9$  & $5666$ & $4.576026$                 & $3.000353$ & Yes \\
+$18$ & $11$ & $5780$ & $4.788440$                 & $3.114187$ & Yes \\
+$19$ & $11$ & $5888$ & $5.223753$                 & $3.226902$ & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Explicit rational upper bounds on $Q_k^{\mathrm{ell}}$ from Theorem~\ref{thm:covering}(b) with $\omega_{\mathrm{ell}}(k) \le k$.}
+\label{tab:ell_bounds}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$k$ & $2$ & $3$ & $5$ & $10$ & $20$ & $50$ & $100$ \\
+\midrule
+$\tau \in \Q \cap (0, 1/2)$ & $23/100$ & $11/50$ & $19/100$ & $7/50$ & $19/200$ & $1/20$ & $31/1000$ \\
+Certified UB on $Q_k^{\mathrm{ell}}$ & $9$ & $14$ & $27$ & $72$ & $211$ & $1001$ & $3226$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Exact correspondence between paper results and pure-\texttt{Init} Lean~4.36.0 declarations (\texttt{AuditAxioms.lean}). All 29 declarations use standard Lean \texttt{Init} axioms contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$.}
+\label{tab:lean_scope}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Paper Result & Lean 4.36.0 Declarations & Formalized Scope \\
+\midrule
+Theorem~\ref{thm:d2} (Step~3, $k=1$) &
+\texttt{Exact2D}: \texttt{k1\_even\_all}, \texttt{k1\_even\_strict\_unless\_eq}, \texttt{k1\_odd\_all}, \texttt{k1\_L0\_eq\_1} &
+Complete all-$j \ge 1$ quadratic convexity and strict endpoint positivity; equality iff $(j, L_1) = (1, 2)$. \\
+\addlinespace[4pt]
+Theorem~\ref{thm:d2} (Step~4, $k \ge 2$) &
+\texttt{Exact2D}: \texttt{k2\_right\_endpoint}, \texttt{kge2\_left\_endpoint}, \texttt{kge3\_right\_endpoint}, \texttt{finite\_mk\_endpoints}, \texttt{divisibility\_cases\_exact} &
+All-$m \ge 3$ left-endpoint, all-$m \ge 2$ ($k=2$) and all-$m \ge 4$ ($k \ge 3$) right-endpoint inequalities, plus all 5 finite $(m,k)$ and 3 divisibility cases. \\
+\addlinespace[4pt]
+Theorem~\ref{thm:prism} ($Q_1$ and $Q_k$) &
+\texttt{ObliquePrism}: \texttt{exact\_Q1\_upper}, \texttt{exact\_Q1\_small}, \texttt{exact\_Q1\_lower\_K13}, \texttt{prism\_nonhoriz\_denom\_bound}, \texttt{prism\_small\_k\_certs}, \texttt{k2\_beats\_asym}, \texttt{prism\_k2\_to\_19\_rational\_table} &
+Exact $Q_1 = 4/3$ arithmetic core, non-horizontal denominator bound, exact rational certificates for $k = 1..10$, and rational table certifying $Q_k > k/(2\ln k)$ for $k = 2..19$. \\
+\addlinespace[4pt]
+Theorem~\ref{thm:projwidth} (Proj.-Width) &
+\texttt{ProjectionWidth}: \texttt{projection\_width\_algebraic\_core}, \texttt{integer\_half\_rounding}, \texttt{sharpness\_witness\_dual\_norm}, \texttt{sharpness\_witness\_equality}, \texttt{large\_width\_factor\_small\_n} &
+Abstract triangle-inequality and rounding deduction $\lambda_1 \le 2 n_{\mathrm{opt}}$, exact integer half-rounding, all-$n \ge 2$ sharpness witness norm lower bound, and small-$n$ covering factor $\le 3$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{20}
+
+\bibitem{AHZ2017}
+M.~Alexander, M.~Henk, and A.~Zvavitch,
+\emph{A discrete version of Koldobsky's slicing inequality},
+Israel J.\ Math.\ 222 (2017), no.~1, 261-278. (arXiv:1511.02702)
+
+\bibitem{Banaszczyk1993}
+W.~Banaszczyk,
+\emph{New bounds in some transference theorems in the geometry of numbers},
+Math.\ Ann.\ 296 (1993), no.~4, 625-635.
+
+\bibitem{Banaszczyk1996}
+W.~Banaszczyk,
+\emph{Inequalities for convex bodies and polar reciprocal lattices in $\R^n$. II. Application of $K$-convexity},
+Discrete Comput.\ Geom.\ 16 (1996), no.~3, 305-311.
+
+\bibitem{Bizeul2025}
+P.~Bizeul,
+\emph{The slicing conjecture via small ball estimates},
+preprint (2025), arXiv:2501.06854.
+
+\bibitem{Bourgain1986}
+J.~Bourgain,
+\emph{On high-dimensional maximal functions associated to convex bodies},
+Amer.\ J.\ Math.\ 108 (1986), no.~6, 1467-1476.
+
+\bibitem{Busemann1949}
+H.~Busemann,
+\emph{A theorem on convex bodies of the Brunn-Minkowski type},
+Proc.\ Natl.\ Acad.\ Sci.\ USA 35 (1949), 27-31.
+
+\bibitem{FreyerHenk2024}
+A.~Freyer and M.~Henk,
+\emph{Polynomial bounds in Koldobsky's discrete slicing problem},
+Proc.\ Amer.\ Math.\ Soc.\ 152 (2024), no.~7, 3063-3074. (arXiv:2303.15976)
+
+\bibitem{GruberLekkerkerker1987}
+P.~M.~Gruber and C.~G.~Lekkerkerker,
+\emph{Geometry of Numbers}, 2nd ed., North-Holland Mathematical Library, vol.~37,
+North-Holland, Amsterdam, 1987.
+
+\bibitem{Hensley1980}
+D.~Hensley,
+\emph{Slicing convex bodies, bounds for slice area in terms of the body's covariance},
+Proc.\ Amer.\ Math.\ Soc.\ 79 (1980), no.~4, 619-625.
+
+\bibitem{Hlawka1943}
+E.~Hlawka,
+\emph{Zur Geometrie der Zahlen},
+Math.\ Z.\ 49 (1943), 285-312.
+
+\bibitem{KlartagLehec2024}
+B.~Klartag and J.~Lehec,
+\emph{Affirmative resolution of Bourgain's slicing problem using Guan's bound},
+preprint (December 2024), arXiv:2412.15044.
+
+\bibitem{Koldobsky2014}
+A.~Koldobsky,
+\emph{A $\sqrt{d}$ estimate for measures of hyperplane sections of convex bodies},
+Adv.\ Math.\ 254 (2014), 33-40.
+
+\bibitem{Koldobsky2015}
+A.~Koldobsky,
+\emph{Slicing inequalities for measures of convex bodies},
+Adv.\ Math.\ 283 (2015), 473-488.
+
+\bibitem{Kuperberg2008}
+G.~Kuperberg,
+\emph{From the Mahler conjecture to Gauss linking integrals},
+Geom.\ Funct.\ Anal.\ 18 (2008), no.~3, 870-892.
+
+\bibitem{LetwinReisRothvoss2026}
+B.~Letwin, V.~Reis, and T.~Rothvoss,
+\emph{Strongly log-concave measures and lattices},
+preprint (October 2026), arXiv:2610.29238.
+
+\bibitem{Mahler1939}
+K.~Mahler,
+\emph{Ein {\"U}bertragungsprinzip f{\"u}r konvexe K{\"o}rper},
+{\v{C}}asopis P{\v{e}}st.\ Mat.\ Fys.\ 68 (1939), 93-102.
+
+\bibitem{ReisRothvoss2023}
+V.~Reis and T.~Rothvoss,
+\emph{The subspace flatness conjecture and faster integer programming},
+Proc.\ 64th IEEE FOCS (2023), 974-988. (arXiv:2303.14605)
+
+\bibitem{Schneider2014}
+R.~Schneider,
+\emph{Convex Bodies: The Brunn-Minkowski Theory}, 2nd expanded ed.,
+Encyclopedia of Mathematics and its Applications, vol.~151,
+Cambridge University Press, Cambridge, 2014.
+
+\end{thebibliography}
+
+\end{document}

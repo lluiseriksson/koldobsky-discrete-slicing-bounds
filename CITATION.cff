@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Exact Planar Constant, Symmetric Flatness Bounds, and Affine-to-Central Separations in Koldobsky's Discrete Slicing Problem"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/lluiseriksson/koldobsky-discrete-slicing-bounds"
