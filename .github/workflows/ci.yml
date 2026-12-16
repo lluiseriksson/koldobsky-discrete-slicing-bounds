@@ -43,15 +43,16 @@ jobs:
         working-directory: lean
         run: |
           python3 - <<'EOF'
-          import pathlib, sys
+          import pathlib, re, sys
           lean_files = list(pathlib.Path(".").rglob("*.lean"))
           for p in lean_files:
               txt = p.read_text(encoding="utf-8")
-              for tok in ["sorry", "admit", "native_decide", "axiom "]:
-                  # ignore comments containing sorry/native_decide description
-                  for line in txt.splitlines():
-                      code = line.split("--")[0]
-                      if tok in code and not code.strip().startswith("/-") and not code.strip().startswith("*"):
+              # Strip Lean block comments /- ... -/ and line comments -- ...
+              stripped = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+              for line in stripped.splitlines():
+                  code = line.split("--")[0]
+                  for tok in ["sorry", "admit", "native_decide", "axiom "]:
+                      if tok in code:
                           print(f"Forbidden token {tok!r} in {p}: {line}")
                           sys.exit(1)
           axioms_txt = pathlib.Path("axioms.out").read_text(encoding="utf-8")
