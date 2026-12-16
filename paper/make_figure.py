@@ -23,23 +23,20 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.1), dpi=300)
 poly_sq = patches.Polygon(
     [(-1, -1), (1, -1), (1, 1), (-1, 1)],
     closed=True, facecolor="#dbeafe", edgecolor="#1d4ed8", linewidth=1.8,
-    alpha=0.65, label=r"$[-1,1]^2$: $G=9, M=3, A=4, R=3/2$"
+    alpha=0.65, label=r"$[-1,1]^2$: $G=9, S=3, A=4, R=3/2$"
 )
 poly_k13 = patches.Polygon(
     [(0, 1), (3, 1), (0, -1), (-3, -1)],
     closed=True, facecolor="#fef3c7", edgecolor="#b45309", linewidth=1.6,
     linestyle="--", alpha=0.45,
-    label=r"$K_{1,3}$: $G=11, M=3, A=6, R=11/(3\sqrt{6})$"
+    label=r"$K_{1,3}$: $G=11, S=3, A=6, R=11/(3\sqrt{6})$"
 )
 ax1.add_patch(poly_k13)
 ax1.add_patch(poly_sq)
 
-# Lattice points
 for x in range(-3, 4):
     for y in range(-2, 3):
         in_sq = (-1 <= x <= 1) and (-1 <= y <= 1)
-        # K_{1,3} = conv((0,1),(3,1),(0,-1),(-3,-1)): |y| <= 1 and -3/2 <= x - 3y/2 <= 3/2?
-        # Wait: at y=1, x in [0,3]; at y=-1, x in [-3,0]; at y=0, x in [-3/2, 3/2] => -1.5 <= x - 1.5*y <= 1.5
         in_k13 = (abs(y) <= 1) and (-1.5 <= x - 1.5 * y <= 1.5)
         if in_sq and in_k13:
             ax1.plot(x, y, "o", color="#1e3a8a", markersize=5.2, zorder=5)
@@ -77,7 +74,6 @@ for k in ks:
 
 q_lb_asym = [k / (2.0 * math.log(k)) for k in ks]
 
-# Exact numerical inf_tau max(((1+tau)/(1-tau))^k, k/tau + 1) for ellipsoids
 q_ub_ell = []
 for k in ks:
     lo, hi = 1e-6, 0.499
@@ -93,9 +89,9 @@ q_ub_sq = [float(k * k) for k in ks]
 
 ax2.loglog(ks, q_ub_sq, ":", color="#6b7280", linewidth=1.3, label=r"$k^2$ (reference scale)")
 ax2.loglog(ks, q_ub_ell, "-s", color="#1d4ed8", markersize=3.8, linewidth=1.6,
-           label=r"Ellipsoid UB $\inf_\tau \max(\cdot)$ (Thm. 2)")
+           label=r"Ellipsoid UB $\inf_\tau \max(\cdot)$ (Thm. 1.2)")
 ax2.loglog(ks, q_lb_prism, "-o", color="#b45309", markersize=4.0, linewidth=1.6,
-           label=r"Prism LB $K_{k,2m+1}$ (Thm. 3)")
+           label=r"Prism LB $K_{k,2m+1}$ (Thm. 1.4)")
 ax2.loglog(ks, q_lb_asym, "--", color="#dc2626", linewidth=1.4,
            label=r"Closed-form LB $k/(2\ln k)$")
 

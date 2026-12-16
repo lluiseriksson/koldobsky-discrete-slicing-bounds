@@ -288,14 +288,17 @@ def verify_theorem2_covering() -> dict:
     # Explicit rational upper bounds for ellipsoids (omega_ell(k) <= k, Banaszczyk 1993):
     # Q_k^ell <= max( ((1+tau)/(1-tau))^k, floor(k/tau) + 1 ) for any rational tau in (0, 1/2).
     ell_samples = [
-        (2, Fraction(23, 100)),
-        (3, Fraction(22, 100)),
-        (5, Fraction(19, 100)),
-        (10, Fraction(14, 100)),
-        (20, Fraction(95, 1000)),
-        (50, Fraction(50, 1000)),
-        (100, Fraction(31, 1000)),
+        (2, Fraction(25, 100)),
+        (3, Fraction(23, 100)),
+        (5, Fraction(20, 100)),
+        (10, Fraction(15, 100)),
+        (20, Fraction(105, 1000)),
+        (50, Fraction(61, 1000)),
+        (100, Fraction(39, 1000)),
     ]
+    # Also verify UMO-1 bound: ln(2) + (5/2)*ln(2) = (7/2)*ln(2) < 4 (ensures u < 2k for all k >= 2)
+    ln2_lo, ln2_hi = ln_rational_interval(Fraction(2, 1), terms=26)
+    assert Fraction(7, 2) * ln2_hi < Fraction(4, 1)
     ell_table = []
     for k, tau in ell_samples:
         assert Fraction(0, 1) < tau < Fraction(1, 2)
@@ -390,6 +393,14 @@ def verify_theorem3_oblique_prism() -> dict:
     # (c) Verify e^2 < 20 (monotonicity threshold for (ln k)^2 / k)
     e_lo, e_hi = e_interval(24)
     assert e_hi * e_hi < Fraction(20, 1)
+
+    # (d) Verify Minor-2 derivative bounds at t = ln 20:
+    #     4*t^2 - 7*t - 1 > 13.8 = 69/5,  20/t^2 > 2.22 = 111/50,  (69/5)*(111/50) > 30 > 16
+    poly_lo = 4 * ln20_lo * ln20_lo - 7 * ln20_hi - 1
+    assert poly_lo > Fraction(69, 5)
+    ratio_lo = Fraction(20, 1) / (ln20_hi * ln20_hi)
+    assert ratio_lo > Fraction(111, 50)
+    assert Fraction(69, 5) * Fraction(111, 50) > Fraction(30, 1)
 
     return {
         "Q1_exact": "4/3",
